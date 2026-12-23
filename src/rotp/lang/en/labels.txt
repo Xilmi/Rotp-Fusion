@@ -5641,6 +5641,8 @@ RACES_INTEL_KNOWN_TECHNOLOGY      | [alien_race] Known Technology
 RACES_INTEL_KNOWN_TECH_DESC       | Our spies report the [alien_race] have mastered the following technologies. Any technology unknown to us is highlighted.
 RACES_INTEL_UNKNOWN_TECHNOLOGY    | Unknown Technology Report
 RACES_INTEL_UNKNOWN_TECH_DESC     | Our spies report foreign empires have mastered the following technologies unknown to us.
+RACES_INTEL_TECH_LEVEL            | Lvl %1
+RACES_INTEL_AVG_TECH_LEVEL        | (Level %1)
 
 RACES_MILITARY_TITLE              | [alien_race]  Starship Fleet
 RACES_MILITARY_SUBTITLE           | Ships by Hull Size
