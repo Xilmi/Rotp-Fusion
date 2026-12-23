@@ -6335,6 +6335,22 @@ GOVERNOR_TERRAFORM_EARLY_DESC        | Favoriser l’enrichissement de l’atmos
 GOVERNOR_TERRAFORM_EARLY             | Terraformation rapide : %1 %
 GOVERNOR_TERRAFORM_EARLY_LABEL       | Terraformation rapide
 
+GOVERNOR_ECO_SPENDING_ORDER_DESC     | Après le nettoyage de la pollution, dans quel ordre le BC d'Écologie restant doit-il être dépensé entre l'habitabilité (enrichissement atmosphère/sol), la terraformation (augmentation de taille) et l'achat de population ?
+GOVERNOR_ECO_SPENDING_ORDER          | Ordre des dépenses Éco : %1
+GOVERNOR_ECO_SPENDING_ORDER_LABEL    | Ordre des dépenses Éco
+GOVERNOR_ECO_SPENDING_ORDER_HABITABILITY | Habitabilité en premier
+GOVERNOR_ECO_SPENDING_ORDER_TERRAFORM | Terraformation en premier
+GOVERNOR_ECO_SPENDING_ORDER_POP_TERRAFORM | Population, puis Terraformation
+GOVERNOR_ECO_SPENDING_ORDER_POP_HABITABILITY | Population, puis Habitabilité
+GOVERNOR_ECO_SPENDING_ORDER_HABITABILITY_HELP | Habitabilité (enrichissement atmosphère/sol), puis Terraformation, puis achat de population
+GOVERNOR_ECO_SPENDING_ORDER_TERRAFORM_HELP | Terraformation, puis Habitabilité (enrichissement atmosphère/sol), puis achat de population
+GOVERNOR_ECO_SPENDING_ORDER_POP_TERRAFORM_HELP | Achat de population, puis Terraformation, puis Habitabilité (enrichissement atmosphère/sol)
+GOVERNOR_ECO_SPENDING_ORDER_POP_HABITABILITY_HELP | Achat de population, puis Habitabilité (enrichissement atmosphère/sol), puis Terraformation
+GOVERNOR_ECO_SPENDING_ORDER_HABITABILITY_LABEL | Habitabilité en premier
+GOVERNOR_ECO_SPENDING_ORDER_TERRAFORM_LABEL | Terraformation en premier
+GOVERNOR_ECO_SPENDING_ORDER_POP_TERRAFORM_LABEL | Population, puis Terraformation
+GOVERNOR_ECO_SPENDING_ORDER_POP_HABITABILITY_LABEL | Population, puis Habitabilité
+
 GOVERNOR_POPULATION_OPTIONS_UI_HELP		| Comment le gouverneur doit-il gérer l’écologie et la croissance de la population ?
 GOVERNOR_POPULATION_OPTIONS_UI_DESC		| Comment le gouverneur doit-il gérer l’écologie et la croissance de la population ?
 GOVERNOR_POPULATION_OPTIONS_TITLE		| Gestion de l’écologie et de la population

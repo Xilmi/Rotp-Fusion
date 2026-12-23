@@ -6335,6 +6335,22 @@ GOVERNOR_TERRAFORM_EARLY_DESC        | Favor atmosphere and soil enrichment, as 
 GOVERNOR_TERRAFORM_EARLY             | Boost Planet Early: %1%
 GOVERNOR_TERRAFORM_EARLY_LABEL       | Boost Planet Early
 
+GOVERNOR_ECO_SPENDING_ORDER_DESC     | After pollution cleanup, in what order should remaining Ecology BC be spent on habitability upgrades (atmosphere/soil enrichment), planet terraforming (size increase), and population purchase?
+GOVERNOR_ECO_SPENDING_ORDER          | Eco Spending Order: %1
+GOVERNOR_ECO_SPENDING_ORDER_LABEL    | Eco Spending Order
+GOVERNOR_ECO_SPENDING_ORDER_HABITABILITY | Habitability First
+GOVERNOR_ECO_SPENDING_ORDER_TERRAFORM | Terraform First
+GOVERNOR_ECO_SPENDING_ORDER_POP_TERRAFORM | Population, Then Terraform
+GOVERNOR_ECO_SPENDING_ORDER_POP_HABITABILITY | Population, Then Habitability
+GOVERNOR_ECO_SPENDING_ORDER_HABITABILITY_HELP | Habitability (atmosphere/soil enrichment), then Terraforming, then Population purchase
+GOVERNOR_ECO_SPENDING_ORDER_TERRAFORM_HELP | Terraforming, then Habitability (atmosphere/soil enrichment), then Population purchase
+GOVERNOR_ECO_SPENDING_ORDER_POP_TERRAFORM_HELP | Population purchase, then Terraforming, then Habitability (atmosphere/soil enrichment)
+GOVERNOR_ECO_SPENDING_ORDER_POP_HABITABILITY_HELP | Population purchase, then Habitability (atmosphere/soil enrichment), then Terraforming
+GOVERNOR_ECO_SPENDING_ORDER_HABITABILITY_LABEL | Habitability First
+GOVERNOR_ECO_SPENDING_ORDER_TERRAFORM_LABEL | Terraform First
+GOVERNOR_ECO_SPENDING_ORDER_POP_TERRAFORM_LABEL | Population, Then Terraform
+GOVERNOR_ECO_SPENDING_ORDER_POP_HABITABILITY_LABEL | Population, Then Habitability
+
 GOVERNOR_POPULATION_OPTIONS_UI_HELP		| How should the governor manage ecology and population growth?
 GOVERNOR_POPULATION_OPTIONS_UI_DESC		| How should the governor manage ecology and population growth?
 GOVERNOR_POPULATION_OPTIONS_TITLE		| Governor Ecology and Population Management

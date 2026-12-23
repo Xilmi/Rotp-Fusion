@@ -208,6 +208,9 @@ public class GovernorOptions implements Serializable, IGovOptions {
 	public int		terraformEarly()				{ return terraformEarly.get(); }
 	public void		setTerraformEarly(int pct)		{ terraformEarly.silentSet(pct); }
 
+	public String	ecoSpendingOrder()				{ return ecoSpendingOrder.get(); }
+	public void		setEcoSpendingOrder(String s)	{ ecoSpendingOrder.silentSet(s); }
+
 	public int		getMinimumMissileBases()		{ return missileBasesMin.get(); }
 	public void		setMinimumMissileBases(int i)	{ missileBasesMin.silentSet(i); }
 
