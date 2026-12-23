@@ -580,13 +580,31 @@ public final class TechCategory implements Base, Serializable {
         // techs in current maxQ or lower
         for (String id: possibleTechs) {
             Tech t = tech(id);
-            if (t.quintile() <= maxQ)
+            if (t.quintile() <= maxQ && blocksFutureTier(t))
                 return maxQ;
         }
 
         // all unresearched techs are above current maxQ. Therefore we can learn
         // future techs in the next quintile
         return maxQ+1;
+    }
+    /**
+     * Number of offered, still unresearched technologies in the regular tiers
+     * (quintile <= 10) of this category that block the future techs.
+     * Future techs remain locked until this is 0.
+     */
+    public int remainingTechsBeforeFutureTier() {
+        int count = 0;
+        for (String id: possibleTechs) {
+            Tech t = tech(id);
+            if (t.quintile() <= 10 && blocksFutureTier(t))
+                count++;
+        }
+        return count;
+    }
+    // Optionally, obsolete techs (superseded by a better known tech) don't block future techs
+    private boolean blocksFutureTier(Tech t) {
+        return !(options().futureTechIgnoreObsolete() && t.isObsolete(tree.empire()));
     }
     public List<String> techIdsAvailableForResearch() {
         return techIdsAvailableForResearch(true);

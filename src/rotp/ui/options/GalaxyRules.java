@@ -18,7 +18,8 @@ final class GalaxyRules extends AbstractOptionsSubUI {
 				popGrowthFactor,
 				terraforming,
 				colonizing,
-				researchRate
+				researchRate,
+				futureTechIgnoreObsolete
 				)));
 		map.add(new SafeListParam(Arrays.asList(
 				new ParamTitle("SPACE_RULES"),

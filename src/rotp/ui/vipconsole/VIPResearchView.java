@@ -272,8 +272,12 @@ public class VIPResearchView implements IVIPConsole {
 						desc = text("TECH_FIRST_TIER_DESC");
 					else if (tierNum < 10)
 						desc = text("TECH_NEXT_TIER_DESC");
-					else 
+					else {
 						desc = text("TECH_FUTURE_TIER_DESC");
+						int remaining = cat.remainingTechsBeforeFutureTier();
+						if (remaining > 0)
+							desc += " " + text("TECH_FUTURE_TIER_REMAINING", remaining);
+					}
 					tier += NEWLINE + title + SPACER + desc;
 				}
 			}

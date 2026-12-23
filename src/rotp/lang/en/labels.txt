@@ -3846,6 +3846,9 @@ SETTINGS_MOD_TRACK_UFOS_ACROSS_TURNS_HELP  | →SCANNER_2_NAME← or →SCANNER_
 SETTINGS_MOD_TRACK_UFOS_ACROSS_TURNS_DESC  | Have →SCANNER_0_NAME← and →SCANNER_1_NAME← automatically track ship trajectories when ships can be unambiguously identified across successive turns. !!! May gives wrong destinations when stars are aligned !!!
 SETTINGS_MOD_TRACK_UFOS_ACROSS_TURNS       | Track ships across turns: %1
 
+SETTINGS_MOD_FUTURE_TECH_IGNORE_OBSOLETE_HELP | Normally, every offered technology in the regular tiers must be researched before the Future Techs tier unlocks.<br>When enabled, technologies made obsolete by a better known one (e.g. an older ECM Jammer) are ignored for this check.<br>They remain available for research.<br>This rule applies to all empires, including the AI.
+SETTINGS_MOD_FUTURE_TECH_IGNORE_OBSOLETE_DESC | When enabled, obsolete technologies no longer have to be researched to unlock the Future Techs.
+SETTINGS_MOD_FUTURE_TECH_IGNORE_OBSOLETE | Ignore obsolete techs for Future Techs: %1
 SETTINGS_MOD_ALLOW_TECH_STEALING_HELP    | To enable or disable technology theft activities.<br>When disabled, half of the infiltration bonus will be attributed to the research bonus.<br>The infiltration penalty will not impact the research bonus.
 SETTINGS_MOD_ALLOW_TECH_STEALING_DESC    | To enable or disable technology theft activities.<br>When disabled, half of the infiltration bonus will be attributed to the research bonus. (Never negative bonus)
 SETTINGS_MOD_ALLOW_TECH_STEALING         | Tech stealing: %1
@@ -5037,6 +5040,7 @@ TECH_NEXT_TIER_TITLE              | Not Available Yet.
 TECH_FIRST_TIER_DESC              | Spend research points in this category to unlock.
 TECH_NEXT_TIER_DESC               | Learn a technology in previous tier to unlock.
 TECH_FUTURE_TIER_DESC             | Learn all technologies in previous tiers to unlock.
+TECH_FUTURE_TIER_REMAINING        | %1 offered technologies remaining.
 TECH_ALLOCATE_POINTS              | Allocate Research Points
 TECH_EQUALIZE                     | Equalize Allocations
 TECH_RESEARCH_COMPLETED           | Research Completed

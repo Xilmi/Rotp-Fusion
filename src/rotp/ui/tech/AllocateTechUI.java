@@ -984,8 +984,12 @@ public final class AllocateTechUI extends BasePanel implements MouseListener, Mo
             desc = text("TECH_FIRST_TIER_DESC");
         else if (tier < 10)
             desc = text("TECH_NEXT_TIER_DESC");
-        else 
+        else {
             desc = text("TECH_FUTURE_TIER_DESC");
+            int remaining = cat.remainingTechsBeforeFutureTier();
+            if (remaining > 0)
+                desc += " " + text("TECH_FUTURE_TIER_REMAINING", remaining);
+        }
 
         g.setColor(tierBackC);
         g.fillRect(x,0,w,h);

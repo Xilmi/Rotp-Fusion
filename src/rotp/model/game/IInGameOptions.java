@@ -411,6 +411,9 @@ public interface IInGameOptions extends IRandomEvents, IConvenienceOptions, ICom
 	ParamBoolean trackUFOsAcrossTurns = new ParamBoolean(MOD_UI, "TRACK_UFOS_ACROSS_TURNS", false);
 	default boolean selectedTrackUFOsAcrossTurns()	{ return trackUFOsAcrossTurns.get(); }
 
+	ParamBoolean futureTechIgnoreObsolete	= new ParamBoolean(MOD_UI, "FUTURE_TECH_IGNORE_OBSOLETE", false);
+	default boolean futureTechIgnoreObsolete()	{ return futureTechIgnoreObsolete.get(); }
+
 	ParamBoolean allowTechStealing	= new ParamBoolean(MOD_UI, "ALLOW_TECH_STEALING", true);
 	default boolean forbidTechStealing()	 	{ return !allowTechStealing.get(); }
 

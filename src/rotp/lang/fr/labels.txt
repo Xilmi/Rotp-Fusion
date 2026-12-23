@@ -3846,6 +3846,9 @@ SETTINGS_MOD_TRACK_UFOS_ACROSS_TURNS_HELP  | →SCANNER_2_NAME← ou →SCANNER_
 SETTINGS_MOD_TRACK_UFOS_ACROSS_TURNS_DESC  | Faites en sorte que →SCANNER_0_NAME← et →SCANNER_1_NAME← suivent automatiquement les trajectoires des vaisseaus lorsque les vaisseaus peuvent être identifiés sans ambiguïté au cours de tours successifs. !!! Peut donner de mauvaises destinations lorsque les étoiles sont alignées !!!
 SETTINGS_MOD_TRACK_UFOS_ACROSS_TURNS       | Traquer les OVNI : %1
 
+SETTINGS_MOD_FUTURE_TECH_IGNORE_OBSOLETE_HELP | Normalement, toutes les technologies proposées dans les niveaux standards doivent être recherchées avant de débloquer le niveau des Techs Futures.<br>Lorsque activé, les technologies rendues obsolètes par une meilleure déjà connue (p. ex. un ancien Brouilleur ECM) sont ignorées pour cette vérification.<br>Elles restent disponibles pour la recherche.<br>Cette règle s’applique à tous les empires, y compris l’IA.
+SETTINGS_MOD_FUTURE_TECH_IGNORE_OBSOLETE_DESC | Lorsque activé, les technologies obsolètes n’ont plus à être recherchées pour débloquer les Techs Futures.
+SETTINGS_MOD_FUTURE_TECH_IGNORE_OBSOLETE | Ignorer les techs obsolètes pour les Techs Futures : %1
 SETTINGS_MOD_ALLOW_TECH_STEALING_HELP    | Pour activer ou désactiver les activités de vol de technologies.<br>Lorsque désactivé, la moitié du bonus d’infiltration sera attribuée au bonus de recherche.<br>La pénalité d’infiltration n’aura pas d’impact sur le bonus de recherche.
 SETTINGS_MOD_ALLOW_TECH_STEALING_DESC    | Pour activer ou désactiver les activités de vol de technologies.<br>Lorsque désactivé, la moitié du bonus d’infiltration sera attribuée au bonus de recherche. (Jamais de bonus négatif)
 SETTINGS_MOD_ALLOW_TECH_STEALING         | Vol de Technologies : %1
@@ -5037,6 +5040,7 @@ TECH_NEXT_TIER_TITLE              | Pas encore disponible.
 TECH_FIRST_TIER_DESC              | Dépensez des points de recherche dans cette catégorie pour débloquer.
 TECH_NEXT_TIER_DESC               | Apprenez une technologie du niveau précédent pour la débloquer.
 TECH_FUTURE_TIER_DESC             | Apprenez toutes les technologies des niveaux précédents pour les débloquer.
+TECH_FUTURE_TIER_REMAINING        | %1 technologies proposées restantes.
 TECH_ALLOCATE_POINTS              | Attribuer des points de recherche
 TECH_EQUALIZE                     | Égaliser les allocations
 TECH_RESEARCH_COMPLETED           | Recherche terminée
