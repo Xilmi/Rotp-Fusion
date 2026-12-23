@@ -1483,12 +1483,15 @@ public final class Empire extends Species implements NamedObject {
 		return false;
 	}
 	public boolean allowedToRetreatTo(StarSystem fromSys, StarSystem toSys)	{
+		return allowedToRetreatTo(fromSys, toSys, tech().shipRange());
+	}
+	public boolean allowedToRetreatTo(StarSystem fromSys, StarSystem toSys, float retreatRange)	{
 		if (toSys == null)
 			return false;
 		IGameOptions opts	= options();
 		boolean closestOnly	= opts.retreatClosestOnly();
 		if (closestOnly)
-			return allowedRetreatSystems(fromSys).contains(toSys);
+			return allowedRetreatSystems(fromSys, retreatRange).contains(toSys);
 
 		final int fromSysId	= fromSys == null? StarSystem.NULL_ID : fromSys.id;
 		final int toSysId	= toSys.id;
@@ -1501,18 +1504,21 @@ public final class Empire extends Species implements NamedObject {
 			List<Integer> enemies = enemiesId();
 			if (toSysId == fromSysId || toSys.hasMonster() || enemies.contains(toSys.empId()))
 				return false;
-			if (!sv.inShipRange(toSysId))
+			if (!sv.withinRange(toSysId, retreatRange))
 				return false;
 			if (anyColony || toSys.empId() == id || (allowAlly && alliedWith(sv.empId(toSysId))))
 				return !enemyInOrbit(toSys, enemies);
 		}
 		else {
-			if (toSysId != fromSysId && sv.inShipRange(toSysId))
+			if (toSysId != fromSysId && sv.withinRange(toSysId, retreatRange))
 				return (anyColony|| toSys.empId() == id || (allowAlly && alliedWith(sv.empId(toSysId))));
 		}
 		return false;
 	}
 	public List<StarSystem> allowedRetreatSystems(StarSystem fromSys)	{
+		return allowedRetreatSystems(fromSys, tech().shipRange());
+	}
+	public List<StarSystem> allowedRetreatSystems(StarSystem fromSys, float retreatRange)	{
 		Galaxy gal		= galaxy();
 		int fromSysId	= fromSys.id;
 		IGameOptions opts	= options();
@@ -1529,7 +1535,7 @@ public final class Empire extends Species implements NamedObject {
 				int sysId = sys.id;
 				if (sysId == fromSysId || sys.hasMonster() || enemies.contains(sys.empId()))
 					continue;
-				if (!sv.inShipRange(sysId))
+				if (!sv.withinRange(sysId, retreatRange))
 					continue;
 				if (anyPlanet || sys.empId() == id || (allowAlly && alliedWith(sv.empId(sysId))))
 					if (!enemyInOrbit(sys, enemies))
@@ -1539,7 +1545,7 @@ public final class Empire extends Species implements NamedObject {
 		else {
 			for (StarSystem sys : gal.starSystems()) {
 				int sysId = sys.id;
-				if (sysId != fromSysId && sv.inShipRange(sysId)) {
+				if (sysId != fromSysId && sv.withinRange(sysId, retreatRange)) {
 					if (anyPlanet|| sys.empId() == id || (allowAlly && alliedWith(sv.empId(sysId)))) {
 						systems.add(sys);
 					}
