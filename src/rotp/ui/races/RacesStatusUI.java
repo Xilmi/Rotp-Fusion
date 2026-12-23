@@ -62,6 +62,7 @@ public final class RacesStatusUI extends BasePanel implements MouseListener, Mou
     Rect aiHistoryButton = new Rect();;
     Rect scaleButton = new Rect();;
     Rect valueButton = new Rect();;
+    Rect empireViewButton = new Rect();
 
     private LinearGradientPaint backGradient;
 	RacesStatusUI(RacesUI p) {
@@ -135,6 +136,7 @@ public final class RacesStatusUI extends BasePanel implements MouseListener, Mou
         drawHistoryButton(g, player(), playerHistoryButton, s55, buttonTopY, s210, s25);
         drawScaleButton(g, buttonTopY);
         aiHistoryButton.setBounds(0,0,0,0);
+        empireViewButton.setBounds(0,0,0,0);
         drawValueButton(g, w-s65-s150, buttonTopY, s160, s25);
         drawAllRankingsLists(g, emp, s55, rankingTopY, w-s55-s55, h-rankingTopY-s10);
         if (UserPreferences.texturesInterface()) 
@@ -165,6 +167,15 @@ public final class RacesStatusUI extends BasePanel implements MouseListener, Mou
         drawHistoryButton(g, player(), playerHistoryButton, s55, buttonTopY, s210, s25);
         drawScaleButton(g, buttonTopY);
         valueButton.setBounds(0,0,0,0);
+        // fit the Empire View button in the gap between the (centered) scale button
+        // and the aiHistoryButton on the right
+        int scaleButtonRight = (w+scaled(160))/2;
+        int aiHistoryLeft = w-s65-s200;
+        int evMargin = s10;
+        int evX = scaleButtonRight+evMargin;
+        int evW = (aiHistoryLeft-evMargin)-evX;
+        if (options().empireViewEnabled())
+            drawEmpireViewButton(g, evX, buttonTopY, evW, s25);
         drawHistoryButton(g, emp, aiHistoryButton, w-s65-s200, buttonTopY, s210, s25);
         drawVsRankingsLists(g, emp, s55, rankingTopY, w-s55-s55, h-rankingTopY-s10);
         if (UserPreferences.texturesInterface()) 
@@ -230,6 +241,33 @@ public final class RacesStatusUI extends BasePanel implements MouseListener, Mou
             g.setColor(SystemPanel.whiteText);
 
         String text = options().raceStatusViewText();
+        int sw = g.getFontMetrics().stringWidth(text);
+        int x0 = x+(w-sw)/2;
+        drawString(g,text, x0, y+h-s6);
+    }
+    private void drawEmpireViewButton(Graphics2D g, int x, int y, int w, int h) {
+        g.setColor(RacesUI.darkBrown);
+        int cnr = min(w/8,h/8);
+        Shape rect = new RoundRectangle2D.Float(x,y,w,h,cnr, cnr);
+        g.fill(rect);
+
+        empireViewButton.setBounds(x,y,w,h);
+        if (empireViewButton == hoverShape) {
+            Stroke prev = g.getStroke();
+            g.setStroke(stroke1);
+            g.setColor(Color.yellow);
+            g.draw(rect);
+            g.setStroke(prev);
+        }
+
+        if (empireViewButton == hoverShape)
+            g.setColor(Color.yellow);
+        else
+            g.setColor(SystemPanel.whiteText);
+
+        String text = text("RACES_STATUS_EMPIRE_VIEW");
+        int fontSize = scaledFont(g, text, w-s10, 20, 10);
+        g.setFont(narrowFont(fontSize));
         int sw = g.getFontMetrics().stringWidth(text);
         int x0 = x+(w-sw)/2;
         drawString(g,text, x0, y+h-s6);
@@ -824,6 +862,8 @@ public final class RacesStatusUI extends BasePanel implements MouseListener, Mou
             hoverShape = scaleButton;
         else if (valueButton.contains(x,y))
             hoverShape = valueButton;
+        else if (empireViewButton.contains(x,y))
+            hoverShape = empireViewButton;
         else {
             for (int i=0;i<dataBoxes.length;i++) {
                 if (dataScrollers[i].contains(x,y)) 
@@ -850,6 +890,10 @@ public final class RacesStatusUI extends BasePanel implements MouseListener, Mou
             showHistory(parent.selectedEmpire());
         else if (hoverShape == playerHistoryButton)
             showHistory(player());
+        else if (hoverShape == empireViewButton) {
+            softClick();
+            RotPUI.instance().selectEmpireViewPanel(parent.selectedEmpire().id);
+        }
         else if (hoverShape == scaleButton) {
             options().toggleRaceStatusLog();
             repaint();

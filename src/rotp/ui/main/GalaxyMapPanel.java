@@ -661,8 +661,8 @@ public class GalaxyMapPanel extends BasePanel implements IMapOptions, ActionList
         int r1 = scale(0.8f);
 
         Galaxy gal = galaxy();
-        Empire pl = player();
-         
+        Empire pl = parent.viewpointEmpire();
+
         for (int id=0; id < pl.sv.count(); id++) {
             StarSystem sys = gal.system(id);
             Empire emp = debugShowAll? sys.empire() : parent.knownEmpire(id, pl);
@@ -726,7 +726,7 @@ public class GalaxyMapPanel extends BasePanel implements IMapOptions, ActionList
         boolean isPlayer = emp.isPlayer();
 
         // draw extended range
-        List<StarSystem> systems = pl.systemsForCivNoSpy(emp.id);
+        List<StarSystem> systems = parent.viewpointEmpire().systemsForCivNoSpy(emp.id);
         List<StarSystem> alliedSystems = new ArrayList<>();
         // only show range for allied systems when player is selected
         if (isPlayer) {

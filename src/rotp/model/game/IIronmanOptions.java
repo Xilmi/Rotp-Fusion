@@ -38,4 +38,17 @@ public interface IIronmanOptions extends IBaseOptsTools {
 
 	ParamBoolean allowSpeciesDetails	= new ParamBoolean(MOD_UI, "ALLOW_SPECIES_DETAILS", true);
 	default boolean allowSpeciesDetails()	{ return allowSpeciesDetails.get(); }
+
+	String EMPIRE_VIEW_OFF		= "OFF";
+	String EMPIRE_VIEW_PLAYER	= "PLAYER";
+	String EMPIRE_VIEW_OWN		= "OWN";
+	ParamList empireViewMode	= new ParamList(MOD_UI, "EMPIRE_VIEW_MODE", EMPIRE_VIEW_OFF)
+			.showFullGuide(true)
+			.put(EMPIRE_VIEW_OFF,		MOD_UI + "EMPIRE_VIEW_MODE_OFF")
+			.put(EMPIRE_VIEW_PLAYER,	MOD_UI + "EMPIRE_VIEW_MODE_PLAYER")
+			.put(EMPIRE_VIEW_OWN,		MOD_UI + "EMPIRE_VIEW_MODE_OWN");
+	/** Empire View map available on the Races status screen */
+	default boolean empireViewEnabled()		{ return !empireViewMode.get().equalsIgnoreCase(EMPIRE_VIEW_OFF); }
+	/** Empire View drawn from the viewed empire's own knowledge instead of the player's */
+	default boolean empireViewOwnKnowledge()	{ return empireViewMode.get().equalsIgnoreCase(EMPIRE_VIEW_OWN); }
 }

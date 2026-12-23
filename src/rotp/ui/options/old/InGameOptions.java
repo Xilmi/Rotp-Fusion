@@ -36,7 +36,7 @@ public final class InGameOptions extends AbstractOptionsSubUI {
 				new ParamTitle("IRONMAN_BASIC"),
 				persistentArtifact,
 				ironmanNoLoad, ironmanLoadDelay,
-				allowSpeciesDetails
+				allowSpeciesDetails, empireViewMode
 				)));
 		SafeListParam list = new SafeListParam(Arrays.asList(
 				new ParamTitle("GAME_RELATIONS"),
