@@ -470,6 +470,17 @@ public class StarSystem implements Base, Sprite, IMappedObject, Serializable {
         }
         return false;
     }
+    boolean pactPartnerShipsInOrbit(Empire emp) {
+        List<ShipFleet> fleets = orbitingFleets();
+        for (ShipFleet fleet: fleets) {
+            if (fleet != null) {
+                Empire flEmp = fleet.empire();
+                if (flEmp != emp && emp.pactWith(flEmp.id))
+                    return true;
+            }
+        }
+        return false;
+    }
 	boolean nonAlliedAlienShipsInOrbit(Empire emp)	{
         List<ShipFleet> fleets = orbitingFleets();
         for (ShipFleet fleet: fleets) {

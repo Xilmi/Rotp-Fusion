@@ -3977,6 +3977,14 @@ SETTINGS_MOD_SPECIAL_PEACE_TREATY_NOWAR_DESC  | This will end the war and go to 
 SETTINGS_MOD_SPECIAL_PEACE_TREATY_NOWAR       | Armistice
 SETTINGS_MOD_SPECIAL_PEACE_TREATY_TRUCE_DESC  | This is still a peace treaty with a standard duration of 10-15 years.<br>But you will not allow this empire to colonize a planet you protect with an armed fleet stationed in orbit. And of course they won't allow you to do this either.<br>The AIs are not aware of this limitation, so this option could disrupt their fleet's plans.
 SETTINGS_MOD_SPECIAL_PEACE_TREATY_TRUCE       | Cold War
+SETTINGS_MOD_PACT_COLONIZE_BLOCK_DESC         | Choose whether a fleet may colonize a system where an empire it has a non-aggression pact with also has ships in orbit.
+SETTINGS_MOD_PACT_COLONIZE_BLOCK              | Pact blocks colonizing: %1
+SETTINGS_MOD_PACT_COLONIZE_BLOCK_NONE_DESC    | No change: pact partners' ships in orbit don't prevent colonization.
+SETTINGS_MOD_PACT_COLONIZE_BLOCK_NONE         | None
+SETTINGS_MOD_PACT_COLONIZE_BLOCK_AI_DESC      | AI-controlled empires won't colonize a system where a pact partner has ships in orbit. Human players are not restricted.
+SETTINGS_MOD_PACT_COLONIZE_BLOCK_AI           | AI only
+SETTINGS_MOD_PACT_COLONIZE_BLOCK_ALL_DESC     | No empire, human or AI, can colonize a system where a pact partner has ships in orbit.<br>If both partners have ships there, neither can colonize.
+SETTINGS_MOD_PACT_COLONIZE_BLOCK_ALL          | Human and AI
 
 SETTINGS_MOD_RESEARCH_MOO1_DESC          | YES: Reload won't change research probability<br>NO: You may try to reload to get a new dice roll! (RotP default)
 SETTINGS_MOD_RESEARCH_MOO1               | Research Moo1: %1
