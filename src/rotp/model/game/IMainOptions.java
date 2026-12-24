@@ -464,7 +464,36 @@ public interface IMainOptions extends IDebugOptions, ICombatOptions {
 	default int selectedRealNebulaSize()	{ return realNebulaSize.get(); }
 	default boolean selectedRealNebula()	{ return realNebulaSize.get() != 0; }
 
-	ParamBoolean realNebulaShape	= new ParamBoolean(MOD_UI, "REAL_NEBULAE_SHAPE", true).isCfgFile(false);
+	ParamList realNebulaShape	= new RealNebulaShape();
+	final class RealNebulaShape extends ParamList {
+		RealNebulaShape() {
+			super(MOD_UI, "REAL_NEBULAE_SHAPE", "YES");
+			isCfgFile(false);
+			put("NO",			MOD_UI + "REAL_NEBULAE_SHAPE_NO");
+			put("YES",			MOD_UI + "REAL_NEBULAE_SHAPE_YES");
+			put("NO_BORDER",	MOD_UI + "REAL_NEBULAE_SHAPE_NO_BORDER");
+			put("YES_BORDER",	MOD_UI + "REAL_NEBULAE_SHAPE_YES_BORDER");
+		}
+		// This option used to be a ParamBoolean, stored in the boolean list.
+		// Convert former saved values to the equivalent list value.
+		@Override protected String getOptionValue(IGameOptions options) {
+			if (options.dynOpts().getString(getLangLabel()) == null) {
+				Boolean former = options.dynOpts().getBoolean(getLangLabel());
+				if (former != null)
+					return former ? "YES" : "NO";
+			}
+			return super.getOptionValue(options);
+		}
+		@Override public void setFromCfgValue(String newCfgValue) {
+			if ("true".equalsIgnoreCase(newCfgValue))
+				newCfgValue = "YES";
+			else if ("false".equalsIgnoreCase(newCfgValue))
+				newCfgValue = "NO";
+			super.setFromCfgValue(newCfgValue);
+		}
+	}
+	default boolean selectedRealNebulaShape()	{ return realNebulaShape.get().startsWith("YES"); }
+	default boolean showNebulaBorder()			{ return realNebulaShape.get().endsWith("_BORDER"); }
 
 	ParamInteger realNebulaeOpacity	= new ParamInteger(MOD_UI, "REAL_NEBULAE_OPACITY", 60)
 			.setLimits(10, 100)

@@ -4157,9 +4157,17 @@ SETTINGS_MOD_COLOR_SET_GREY_DESC    | Alternative set of Dark colors.
 SETTINGS_MOD_REAL_NEBULAE_SIZE_DESC  | Use Real Nebulae images with this resolution factor.<br>Real Nebula distribution is non-overlapping.
 SETTINGS_MOD_REAL_NEBULAE_SIZE       | Real Nebula: %1
 SETTINGS_MOD_REAL_NEBULAE_NO         | No
-SETTINGS_MOD_REAL_NEBULAE_SHAPE_HELP | To replace rectangular shape with a better approximation of the nebula shape.<br>This will impact the flight path analysis. Changing this parameter during a game may impact travelling fleets arrival time.
-SETTINGS_MOD_REAL_NEBULAE_SHAPE_DESC | To replace rectangular shape with a better approximation of the nebula shape.
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_HELP | To replace rectangular shape with a better approximation of the nebula shape.<br>This will impact the flight path analysis. Changing this parameter during a game may impact travelling fleets arrival time.<br>"With Border" options draw an outline around each nebula so you can see which flight paths are affected by nebula speed penalties.
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_DESC | Shape used for nebula boundaries, and whether to draw a visible border.
 SETTINGS_MOD_REAL_NEBULAE_SHAPE      | Real Nebula Shape: %1
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_NO          | No
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_NO_DESC     | Use the rectangular nebula boundaries.
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_YES         | Yes
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_YES_DESC    | Use a better approximation of the nebula shape.
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_NO_BORDER   | No With Border
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_NO_BORDER_DESC | Use the rectangular nebula boundaries, and draw them on the map.
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_YES_BORDER  | Yes With Border
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_YES_BORDER_DESC | Use a better approximation of the nebula shape, and draw it on the map.
 SETTINGS_MOD_REAL_NEBULAE_OPACITY_DESC | Opacity of the new real image based nebulae. 100% = No transparency.
 SETTINGS_MOD_REAL_NEBULAE_OPACITY      | Real Nebula Opacity: %1%
 

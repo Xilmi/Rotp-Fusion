@@ -16,6 +16,7 @@
 package rotp.model.galaxy;
 
 import java.awt.AlphaComposite;
+import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Composite;
 import java.awt.Graphics2D;
@@ -23,6 +24,7 @@ import java.awt.Image;
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.Shape;
+import java.awt.Stroke;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
 import java.awt.geom.Line2D;
@@ -345,9 +347,7 @@ public class Nebula extends MapSprite implements IMappedObject, Serializable {
             						0, 0, image().getWidth(), image().getHeight(), map);
             g2.setRenderingHints(prevRender);
             g2.setComposite(prevComp);
-            //image();
-            boolean showLimits = false; // TO DO BR: set to false
-            if (showLimits && baseRNShape != null) {
+            if (guiOptions().showNebulaBorder() && baseRNShape != null) {
     			double scaleX = mShape.width / baseRNShape.getBounds2D().getWidth();
     			double scaleY = mShape.height / baseRNShape.getBounds2D().getHeight();
     			AffineTransform at = new AffineTransform();
@@ -355,14 +355,24 @@ public class Nebula extends MapSprite implements IMappedObject, Serializable {
     			Shape scaled = at.createTransformedShape(baseRNShape);
     			at = new AffineTransform();
     		    at.translate(mShape.x, mShape.y);
-    		    g2.setColor(Color.red);
     		    Shape toDraw = at.createTransformedShape(scaled);
+    		    Stroke prevStroke = g2.getStroke();
+    		    g2.setStroke(new BasicStroke(2));
+    		    g2.setColor(new Color(255, 200, 0, 180));
     		    g2.draw(toDraw);
+    		    g2.setStroke(prevStroke);
     		}
         }
         else {
             g2.drawImage(image(), mShape.x, mShape.y, mShape.x+mShape.width, mShape.y+mShape.height,
 					0, 0, image().getWidth(), image().getHeight(), map);
+            if (guiOptions().showNebulaBorder()) {
+                Stroke prevStroke = g2.getStroke();
+                g2.setStroke(new BasicStroke(2));
+                g2.setColor(new Color(255, 200, 0, 180));
+                g2.draw(new Rectangle.Float(mShape.x, mShape.y, mShape.width, mShape.height));
+                g2.setStroke(prevStroke);
+            }
         }
         if (map.hideSystemNames())
             return;
