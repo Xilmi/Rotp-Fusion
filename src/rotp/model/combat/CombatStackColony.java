@@ -184,14 +184,12 @@ public class CombatStackColony extends CombatStack {
     public float estimatedKills(CombatStack target, boolean ignoreMissiles) {
         if(ignoreMissiles)
             return 0;
-        //ail: take attack and defense into account
-        float hitPct = (5 + attackLevel() - target.missileDefense()) / 10;
-        hitPct = max(.05f, hitPct);
+        // hit chance (attack vs missile defense) is applied in ShipWeapon.estimatedKills
         //ail: each missile base fires 3 missiles, even in the estimate
-        float missileDamage = hitPct * missile.estimatedKills(this, target, 3*num);
+        float missileDamage = missile.estimatedKills(this, target, 3*num);
         float scatterDamage = 0;
         if(scatterPack != null)
-            scatterDamage = hitPct * scatterPack.estimatedKills(this, target, 3*num);
+            scatterDamage = scatterPack.estimatedKills(this, target, 3*num);
         return max(missileDamage, scatterDamage);
     }
     @Override

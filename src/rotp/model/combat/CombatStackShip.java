@@ -574,20 +574,11 @@ public class CombatStackShip extends CombatStack {
             ShipComponent comp = weapons.get(i);
             if (!comp.isLimitedShotWeapon() || (roundsRemaining[i] > 0)) 
             {
-                //ail: take attack and defense into account
-                float hitPct = 1.0f;
-                if(comp.isBeamWeapon())
-                    hitPct = (5 + attackLevel() - target.beamDefense()) / 10;
-                if(comp.isMissileWeapon())
-                {
-                    if(ignoreMissiles)
-                        continue;
-                    hitPct = (5 + attackLevel() - target.missileDefense()) / 10;
-                }
-                hitPct = max(.05f, hitPct);
-                hitPct = min(hitPct, 1.0f);
+                if (ignoreMissiles && comp.isMissileWeapon())
+                    continue;
+                // hit chance (attack vs beam/missile defense) is applied in ShipWeapon.estimatedKills
                 //ail: we totally have to consider the weapon-count too!
-                kills += hitPct * comp.estimatedKills(this, target, weaponCount[i] * num);
+                kills += comp.estimatedKills(this, target, weaponCount[i] * num);
             }
         }
         return kills;

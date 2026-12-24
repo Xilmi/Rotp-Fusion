@@ -110,8 +110,15 @@ public class ShipWeapon extends ShipComponent {
 
         if (dmg == 0)
             return 0;
-        //ail: The only thing that makes sense to return here is our total damage divided by the target's hitpoints
-        return dmg/target.maxStackHits();
+        // Chance to hit: beams vs beam defense, missiles vs missile defense (bombs etc. always hit)
+        float hitPct = 1.0f;
+        if (isBeamWeapon())
+            hitPct = (5 + source.attackLevel() - target.beamDefense()) / 10;
+        else if (isMissileWeapon())
+            hitPct = (5 + source.attackLevel() - target.missileDefense()) / 10;
+        hitPct = max(.05f, min(1.0f, hitPct));
+        // Expected number of target ships/bases killed per round (usually a fraction)
+        return hitPct * dmg / target.maxStackHits();
     }
     @Override
     public float estimatedBombardDamage(CombatStack source, CombatStackColony target) {

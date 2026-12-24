@@ -427,9 +427,9 @@ public class AIShipCaptain implements Base, ShipCaptain {
         for (CombatStack st1 : friends) {
             float maxKillValue = -1;
             for (CombatStack st2: foes) {
-                float killPct = min(1.0f,st1.estimatedKillPct(st2, false)); // modnar: killPct should have max of 1.00 instead of 100?
-                float killValue = killPct*st2.num*st2.designCost();
-//                log(st1.name()+"="+killPct+"    "+st2.name());
+                // expected ships destroyed this round, capped at the stack size, valued at design cost
+                float kills = min(st2.num, max(0, st1.estimatedKills(st2, false)));
+                float killValue = kills * st2.designCost();
                 if (killValue > maxKillValue)
                     maxKillValue = killValue;
             }
@@ -438,9 +438,9 @@ public class AIShipCaptain implements Base, ShipCaptain {
        for (CombatStack st1 : foes) {
             float maxKillValue = -1;
             for (CombatStack st2: friends) {
-                float killPct = min(1.0f,st1.estimatedKillPct(st2, false)); // modnar: killPct should have max of 1.00 instead of 100?
-                float killValue = killPct*st2.num*st2.designCost();
-//                log(st1.name()+"="+killPct+"    "+st2.name());
+                // expected ships destroyed this round, capped at the stack size, valued at design cost
+                float kills = min(st2.num, max(0, st1.estimatedKills(st2, false)));
+                float killValue = kills * st2.designCost();
                 if (killValue > maxKillValue)
                     maxKillValue = killValue;
             }
