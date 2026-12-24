@@ -119,10 +119,30 @@ public final class ColonyIndustry extends ColonySpendingCategory {
         industryReserveBC = 0;
         newFactories = 0;
 
+        // New factories cost more at each robotic controls level, so fill the colony at the
+        // current level first (alien conversions, then new factories), and only then refit
+        // everything to the next level. E.g. size 50, factory cost 6, RC2 -> RC4:
+        // 100 x 6 + refit 100 x 3 + 50 x 9 + refit 150 x 3 + 50 x 12 = 2400 BC for 200 factories.
         while ((newBC > 0) && (robotControls <= tech().topRobotControls())) {
             // how many total factories can we have at current controls?
             float buildableFactories = maxBuildableFactories(robotControls);        
-            // if we already have that many factories, then upgrade robotic controls if possible 
+            // first, try to convert existing alien factories to our max build limit
+            if ((newFactories+factories) < buildableFactories) {
+                while (convertableAlienFactories() > 0 && (newBC > factoryConversionCost()) && (newFactories + factories < buildableFactories)) {
+                    convertRandomAlienFactory();
+                    newBC -= factoryConversionCost();
+                }
+            }
+            // second, try to build new factories at current controls
+            if ((newFactories+factories) < buildableFactories) {
+                float factoriesToBuild = max(0,buildableFactories-factories-newFactories);
+                float costPerFactory = newFactoryCost();
+                float buildCost = factoriesToBuild * costPerFactory;
+                float bcSpent = min(newBC, buildCost);
+                newFactories += (bcSpent/costPerFactory);
+                newBC -= bcSpent;
+            }
+            // last, once we have that many factories, upgrade robotic controls if possible
             if (buildableFactories <= (factories+newFactories)) {
                 if (robotControls == tech().topRobotControls())
                     break; // no more robotic control upgrades, so quit
@@ -143,22 +163,6 @@ public final class ColonyIndustry extends ColonySpendingCategory {
                         buildableFactories = maxBuildableFactories(robotControls);
                     }
                 }
-            }
-            // first, try to convert existing alien factories to our max build limit
-            if ((newFactories+factories) < buildableFactories) {
-                while (convertableAlienFactories() > 0 && (newBC > factoryConversionCost()) && (newFactories + factories < buildableFactories)) {
-                    convertRandomAlienFactory();
-                    newBC -= factoryConversionCost();
-                }
-            }
-            // second, try to build new factories at current controls
-            if ((newFactories+factories) < buildableFactories) {
-                float factoriesToBuild = max(0,buildableFactories-factories-newFactories);
-                float costPerFactory = newFactoryCost();
-                float buildCost = factoriesToBuild * costPerFactory;
-                float bcSpent = min(newBC, buildCost);
-                newFactories += (bcSpent/costPerFactory);
-                newBC -= bcSpent;
             }
         }
 
@@ -270,31 +274,6 @@ public final class ColonyIndustry extends ColonySpendingCategory {
             // how many total factories can we have at current controls?
             float buildableFactories = maxBuildableFactories(colonyControls);
 
-            // if we already have that many factories, then upgrade robotic controls if possible 
-            if (buildableFactories <= builtFactories) {
-				if (colonyControls == tech().topRobotControls()) {
-					adviceStr += text("MAIN_COLONY_ALL_FACT_BUILT_HELP");
-					break; // no more robotic control upgrades, so quit
-				}
-                if (newBC > 0) {
-                    float upgradeCost = 0;
-                    float factoriesToRefit = buildableFactories;
-                    if (!empire().ignoresFactoryRefit())
-                        upgradeCost = factoriesToRefit * tech().bestFactoryCost() / 2;
-                    // not enough to upgrade? save off BC for next turn and exit
-					if (upgradeCost > newBC) {
-						adviceStr += text("MAIN_COLONY_REFIT_FACT_HELP", fmt(newBC, 1), fmt(upgradeCost, 1));
-						return new String[] {text(refitFactoriesText), adviceStr};
-					}
-                    else {
-                        // pay to upgrade all factories to new RC at once
-                        newBC -= upgradeCost;
-                        colonyControls++;
-						adviceStr += text("MAIN_COLONY_ROBOT_CTRL_UP_HELP", effectiveRobotControls(colonyControls));
-                        buildableFactories = maxBuildableFactories(colonyControls);
-                    }
-                }
-            }
             // first, try to convert existing alien factories to our max build limit
             if (builtFactories < buildableFactories) {
                 int convertableFactories = convertableAlienFactories(colonyControls)-previouslyConvertedFactories;
@@ -321,6 +300,31 @@ public final class ColonyIndustry extends ColonySpendingCategory {
                 newBC -= buildCost;
 				if (delta > 0)
 					adviceStr += text("MAIN_COLONY_NEW_FACTORIES_HELP", fmt(delta, 1), fmt(builtFactories, 1));
+            }
+            // last, once we have that many factories, upgrade robotic controls if possible
+            if (buildableFactories <= builtFactories) {
+				if (colonyControls == tech().topRobotControls()) {
+					adviceStr += text("MAIN_COLONY_ALL_FACT_BUILT_HELP");
+					break; // no more robotic control upgrades, so quit
+				}
+                if (newBC > 0) {
+                    float upgradeCost = 0;
+                    float factoriesToRefit = buildableFactories;
+                    if (!empire().ignoresFactoryRefit())
+                        upgradeCost = factoriesToRefit * tech().bestFactoryCost() / 2;
+                    // not enough to upgrade? save off BC for next turn and exit
+					if (upgradeCost > newBC) {
+						adviceStr += text("MAIN_COLONY_REFIT_FACT_HELP", fmt(newBC, 1), fmt(upgradeCost, 1));
+						return new String[] {text(refitFactoriesText), adviceStr};
+					}
+                    else {
+                        // pay to upgrade all factories to new RC at once
+                        newBC -= upgradeCost;
+                        colonyControls++;
+						adviceStr += text("MAIN_COLONY_ROBOT_CTRL_UP_HELP", effectiveRobotControls(colonyControls));
+                        buildableFactories = maxBuildableFactories(colonyControls);
+                    }
+                }
             }
         }
 
@@ -354,16 +358,6 @@ public final class ColonyIndustry extends ColonySpendingCategory {
             // how many total factories can we have at current controls?
             float buildableFactories = maxBuildableFactories(colonyControls);
 
-            // if we already have that many factories, then upgrade robotic controls if possible 
-            if (buildableFactories <= builtFactories) {
-                if (colonyControls == tech().topRobotControls())
-                    break; // no more robotic control upgrades, so quit
-                if (!empire().ignoresFactoryRefit()) {
-                    float refitCost = buildableFactories * tech().bestFactoryCost() / 2;
-                    totalCost += refitCost;
-                }
-                colonyControls++;
-            }
             // first, try to convert existing alien factories to our max build limit
             if (builtFactories < buildableFactories) {
                 int convertableFactories = convertableAlienFactories(colonyControls)-previouslyConvertedFactories;
@@ -383,6 +377,16 @@ public final class ColonyIndustry extends ColonySpendingCategory {
                 float delta = buildCost/costPerFactory;
                 totalCost += buildCost;
                 builtFactories += delta;
+            }
+            // last, once we have that many factories, upgrade robotic controls if possible
+            if (buildableFactories <= builtFactories) {
+                if (colonyControls == tech().topRobotControls())
+                    break; // no more robotic control upgrades, so quit
+                if (!empire().ignoresFactoryRefit()) {
+                    float refitCost = buildableFactories * tech().bestFactoryCost() / 2;
+                    totalCost += refitCost;
+                }
+                colonyControls++;
             }
         }
 
@@ -477,16 +481,6 @@ public final class ColonyIndustry extends ColonySpendingCategory {
             // how many total factories can we have at current controls?
             float buildableFactories = maxBuildableFactories(colonyControls);
 
-            // if we already have that many factories, then upgrade robotic controls if possible 
-            if (buildableFactories <= builtFactories) {
-                if (colonyControls == tech().topRobotControls())
-                    break; // no more robotic control upgrades, so quit
-                if (!empire().ignoresFactoryRefit()) {
-                    float refitCost = buildableFactories * tech().bestFactoryCost() / 2;
-                    totalCost += refitCost;
-                }
-                colonyControls++;
-            }
             // first, try to convert existing alien factories to our max build limit
             if (builtFactories < buildableFactories) {
                 int convertableFactories = convertableAlienFactories(colonyControls)-previouslyConvertedFactories;
@@ -506,6 +500,16 @@ public final class ColonyIndustry extends ColonySpendingCategory {
                 float delta = buildCost/costPerFactory;
                 totalCost += buildCost;
                 builtFactories += delta;
+            }
+            // last, once we have that many factories, upgrade robotic controls if possible
+            if (buildableFactories <= builtFactories) {
+                if (colonyControls == tech().topRobotControls())
+                    break; // no more robotic control upgrades, so quit
+                if (!empire().ignoresFactoryRefit()) {
+                    float refitCost = buildableFactories * tech().bestFactoryCost() / 2;
+                    totalCost += refitCost;
+                }
+                colonyControls++;
             }
         }
         totalCost = max(0, totalCost-industryReserveBC);
@@ -570,26 +574,6 @@ public final class ColonyIndustry extends ColonySpendingCategory {
             // how many total factories can we have at current controls?
             float buildableFactories = maxBuildableFactories(colonyControls);
 
-            // if we already have that many factories, then upgrade robotic controls if possible 
-            if (buildableFactories <= builtFactories) {
-                if (colonyControls == tech().topRobotControls())
-                    break; // no more robotic control upgrades, so quit
-                if (newBC > 0) {
-                    float upgradeCost = 0;
-                    float factoriesToRefit = buildableFactories;
-                    if (!empire().ignoresFactoryRefit())
-                        upgradeCost = factoriesToRefit * tech().bestFactoryCost() / 2;
-                    // not enough to upgrade? save off BC for next turn and exit
-                    if (upgradeCost > newBC) 
-                        return possibleNewFactories;
-                    else {
-                        // pay to upgrade all factories to new RC at once
-                        newBC -= upgradeCost;
-                        colonyControls++;
-                        buildableFactories = maxBuildableFactories(colonyControls);
-                    }
-                }
-            }
             // first, try to convert existing alien factories to our max build limit
             if (builtFactories < buildableFactories) {
                 int convertableFactories = convertableAlienFactories(colonyControls)-previouslyConvertedFactories;
@@ -613,6 +597,26 @@ public final class ColonyIndustry extends ColonySpendingCategory {
                 possibleNewFactories += delta;
                 builtFactories += delta;
                 newBC -= buildCost;
+            }
+            // last, once we have that many factories, upgrade robotic controls if possible
+            if (buildableFactories <= builtFactories) {
+                if (colonyControls == tech().topRobotControls())
+                    break; // no more robotic control upgrades, so quit
+                if (newBC > 0) {
+                    float upgradeCost = 0;
+                    float factoriesToRefit = buildableFactories;
+                    if (!empire().ignoresFactoryRefit())
+                        upgradeCost = factoriesToRefit * tech().bestFactoryCost() / 2;
+                    // not enough to upgrade? save off BC for next turn and exit
+                    if (upgradeCost > newBC) 
+                        return possibleNewFactories;
+                    else {
+                        // pay to upgrade all factories to new RC at once
+                        newBC -= upgradeCost;
+                        colonyControls++;
+                        buildableFactories = maxBuildableFactories(colonyControls);
+                    }
+                }
             }
         }
         return possibleNewFactories;
