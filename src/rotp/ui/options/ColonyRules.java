@@ -18,6 +18,7 @@ final class ColonyRules extends AbstractOptionsSubUI {
 				terraforming,
 				colonizing,
 				popGrowthFactor,
+				planetEnvironment,
 				researchRate
 				)));
 

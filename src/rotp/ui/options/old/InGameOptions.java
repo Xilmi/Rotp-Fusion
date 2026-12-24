@@ -27,7 +27,7 @@ public final class InGameOptions extends AbstractOptionsSubUI {
 				terraforming,
 				colonizing, researchRate,
 				futureTechIgnoreObsolete,
-				warpSpeed, fuelRange, popGrowthFactor,
+				warpSpeed, fuelRange, popGrowthFactor, planetEnvironment,
 				realNebulaSize, realNebulaShape,
 				realNebulaeOpacity,
 				developedDefinition,

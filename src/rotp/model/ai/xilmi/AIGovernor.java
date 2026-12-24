@@ -214,13 +214,13 @@ public final class AIGovernor implements Base, Governor {
         if(!empire.ignoresPlanetEnvironment())
             netFactoryProduction -= empire.tech().factoryWasteMod() / empire.tech().wasteElimination();
         float workerProductivity = empire.workerProductivity() * max(1, col.planet().productionAdj(), col.planet().researchAdj());
-        float workerROIWithoutFactories = empire.tech().populationCost() / workerProductivity;
+        float workerROIWithoutFactories = col.popPurchaseCost() / workerProductivity;
         if((col.workingPopulation() + col.normalPopGrowth()) * empire.maxRobotControls() <= col.industry().factories())
             workerProductivity += netFactoryProduction * empire.maxRobotControls();
-        float workerROI = empire.tech().populationCost() / workerProductivity;
+        float workerROI = col.popPurchaseCost() / workerProductivity;
         float popGrowthROI = Float.MAX_VALUE;
         if(col.normalPopGrowth() > 0)
-            popGrowthROI = empire.tech().populationCost() / col.normalPopGrowth();
+            popGrowthROI = col.popPurchaseCost() / col.normalPopGrowth();
         float maxShipBC = maxShipBCPermitted(col);
         float prodScore = productionScore(col.starSystem());
         float factoriesNeeded = max(0, col.maxUseableFactories() + col.normalPopGrowth() * empire.maxRobotControls() - col.industry().factories());
@@ -333,11 +333,11 @@ public final class AIGovernor implements Base, Governor {
             }
         }
         //for experiment:
-        float workerCost = workerGoal * empire.tech().populationCost();
+        float workerCost = workerGoal * col.popPurchaseCost();
         workerCost += col.ecology().terraformCost();
         
         // eco spending gets up to 100% of planet's remaining net prod
-        if(popLoss * empire.tech().populationCost() > totalProd)
+        if(popLoss * col.popPurchaseCost() > totalProd)
             workerCost = 0;
         
         float ecoCost = max(0, min(netProd, workerCost));

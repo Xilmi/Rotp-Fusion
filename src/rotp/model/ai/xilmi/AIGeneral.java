@@ -535,7 +535,7 @@ public class AIGeneral implements Base, General {
             killed *= empire.fleetCommanderAI().bridgeHeadConfidence(sys); //multiply with bridge-head-confidence to take into account we might be shooed away
             float born = 0;
             born += sys.colony().normalPopGrowth() * turnsTillInvasion;
-            born += (sys.colony().totalIncome() / ev.techUncut().populationCost()) * turnsTillInvasion;
+            born += (sys.colony().totalIncome() / (ev.techUncut().populationCost() * sys.planet().popPurchaseCostFactor(sys.colony().empire()))) * turnsTillInvasion;
             //System.out.println(galaxy().currentTurn()+" "+empire.name()+" considering invasion of "+sys.name()+" born per year: "+(sys.colony().normalPopGrowth()+(sys.colony().totalIncome() / ev.empire().tech().populationCost()))+" in "+turnsTillInvasion+" years resulting in total born: "+born);
             expectedTargetPopulation += born;
             //Xilmi: when we would kill everyone in a single turn we cannot bomb and thus also not substract how much we would have killed

@@ -3379,6 +3379,17 @@ SETTINGS_MOD_POP_GROWTH_NORMAL       | Normal
 SETTINGS_MOD_POP_GROWTH_NORMAL_DESC  | Pop Growth same as vanilla
 SETTINGS_MOD_POP_GROWTH_REDUCED      | Reduced
 SETTINGS_MOD_POP_GROWTH_REDUCED_DESC | Pop Growth 1/2, Pop purchase cost 2x, Pop purchase capped at a value equal to the max size of the colony
+SETTINGS_MOD_PLANET_ENVIRONMENT               | Planet environment: %1
+SETTINGS_MOD_PLANET_ENVIRONMENT_DESC          | How the planet environment (Hostile, Normal, Fertile, Gaia) affects buying population, and whether species that ignore the environment (Silicoids and other species that ignore the environment) are affected.
+SETTINGS_MOD_PLANET_ENVIRONMENT_HELP          | How the planet environment affects population.<br>Natural growth: Hostile ×0.5, Normal ×1, Fertile ×1.5, Gaia ×2 (unchanged).<br>Buying population: depends on the choice below.<br>Silicoids and other species that ignore the environment have no environment growth penalty; the Silicoids' natural growth is already ×0.5 everywhere.<br>The "Reduced" Pop Growth setting also doubles the price of buying population, so the two stack (e.g. Reduced + Environmental: ×4 on Hostile planets).<br>These rules apply to all empires, including the AI.
+SETTINGS_MOD_PLANET_ENVIRONMENT_CLASSIC       | Classic
+SETTINGS_MOD_PLANET_ENVIRONMENT_CLASSIC_DESC  | No change: buying population costs the same on every planet, and Silicoids and other species that ignore the environment are unaffected.
+SETTINGS_MOD_PLANET_ENVIRONMENT_ENVIRONMENTAL | Environmental
+SETTINGS_MOD_PLANET_ENVIRONMENT_ENVIRONMENTAL_DESC| Buying population costs ×2 on Hostile planets, ÷1.5 on Fertile and ÷2 on Gaia.<br>Silicoids and other species that ignore the environment are unaffected: same price everywhere, and no Fertile or Gaia growth bonus.
+SETTINGS_MOD_PLANET_ENVIRONMENT_SILICOID_EQUAL| Environmental, Silicoids equal
+SETTINGS_MOD_PLANET_ENVIRONMENT_SILICOID_EQUAL_DESC| As Environmental, but Silicoids and other species that ignore the environment pay the same prices as other species (×2 on Hostile, ÷1.5 on Fertile, ÷2 on Gaia).<br>They also get the Fertile and Gaia natural growth bonus, but still no Hostile growth penalty.
+SETTINGS_MOD_PLANET_ENVIRONMENT_GROWTH_COST   | Environmental, cost follows growth
+SETTINGS_MOD_PLANET_ENVIRONMENT_GROWTH_COST_DESC| As "Silicoids equal", but the price of buying population is also divided by the species' growth modifier, so it is proportional to natural growth.<br>This strongly boosts Sakkra (half price everywhere) and makes Silicoids pay double on Hostile and Normal planets.
 
 HEADERS_RETREAT_RULES					| ~~~ RETREAT RULES ~~~
 HEADERS_TRANSPORT_RULES					| ~~~ TRANSPORT RULES ~~~

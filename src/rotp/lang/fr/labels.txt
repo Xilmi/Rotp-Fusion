@@ -3379,6 +3379,17 @@ SETTINGS_MOD_POP_GROWTH_NORMAL       | Normale
 SETTINGS_MOD_POP_GROWTH_NORMAL_DESC  | Croissance normale
 SETTINGS_MOD_POP_GROWTH_REDUCED      | Réduite
 SETTINGS_MOD_POP_GROWTH_REDUCED_DESC | Croissance démographique à 50 %, coût d’achat doublé, achat colons plafonné à une valeur égale à la taille maximale de la colonie
+SETTINGS_MOD_PLANET_ENVIRONMENT               | Environnement planétaire : %1
+SETTINGS_MOD_PLANET_ENVIRONMENT_DESC          | Comment l’environnement planétaire (Hostile, Normal, Fertile, Gaïa) influe sur l’achat de population, et si les espèces qui ignorent l’environnement (Silicoïdes et autres espèces qui ignorent l’environnement) sont concernées.
+SETTINGS_MOD_PLANET_ENVIRONMENT_HELP          | Comment l’environnement planétaire influe sur la population.<br>Croissance naturelle : Hostile ×0,5, Normal ×1, Fertile ×1,5, Gaïa ×2 (inchangé).<br>Achat de population : selon le choix ci-dessous.<br>Les Silicoïdes et autres espèces qui ignorent l’environnement n’ont pas de pénalité de croissance due à l’environnement ; la croissance naturelle des Silicoïdes est déjà ×0,5 partout.<br>Le réglage de croissance « Réduite » double aussi le prix d’achat de la population, les deux se cumulent (p. ex. Réduite + Environnemental : ×4 sur les planètes hostiles).<br>Ces règles s’appliquent à tous les empires, y compris l’IA.
+SETTINGS_MOD_PLANET_ENVIRONMENT_CLASSIC       | Classique
+SETTINGS_MOD_PLANET_ENVIRONMENT_CLASSIC_DESC  | Aucun changement : l’achat de population coûte le même prix sur toutes les planètes, et les Silicoïdes et autres espèces qui ignorent l’environnement ne sont pas concernés.
+SETTINGS_MOD_PLANET_ENVIRONMENT_ENVIRONMENTAL | Environnemental
+SETTINGS_MOD_PLANET_ENVIRONMENT_ENVIRONMENTAL_DESC| L’achat de population coûte ×2 sur les planètes hostiles, ÷1,5 sur les fertiles et ÷2 sur Gaïa.<br>Les Silicoïdes et autres espèces qui ignorent l’environnement ne sont pas concernés : même prix partout, et pas de bonus de croissance Fertile ou Gaïa.
+SETTINGS_MOD_PLANET_ENVIRONMENT_SILICOID_EQUAL| Environnemental, Silicoïdes égaux
+SETTINGS_MOD_PLANET_ENVIRONMENT_SILICOID_EQUAL_DESC| Comme Environnemental, mais les Silicoïdes et autres espèces qui ignorent l’environnement paient les mêmes prix que les autres espèces (×2 sur Hostile, ÷1,5 sur Fertile, ÷2 sur Gaïa).<br>Ils reçoivent aussi le bonus de croissance naturelle Fertile et Gaïa, mais toujours sans pénalité Hostile.
+SETTINGS_MOD_PLANET_ENVIRONMENT_GROWTH_COST   | Environnemental, coût selon la croissance
+SETTINGS_MOD_PLANET_ENVIRONMENT_GROWTH_COST_DESC| Comme « Silicoïdes égaux », mais le prix d’achat de la population est aussi divisé par le modificateur de croissance de l’espèce, il est donc proportionnel à la croissance naturelle.<br>Cela avantage fortement les Sakkras (moitié prix partout) et fait payer le double aux Silicoïdes sur les planètes hostiles et normales.
 
 HEADERS_RETREAT_RULES					| ~~~ RÈGLES DE RETRAITE ~~~
 HEADERS_TRANSPORT_RULES					| ~~~ RÈGLES DES TRANSPORTS ~~~
