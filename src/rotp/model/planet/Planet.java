@@ -343,7 +343,7 @@ public class Planet implements Base, IMappedObject, Serializable, ISystemsOption
     }
     public int alienFactories(int empId)  { return alienFactories[empId]; }
     public void addAlienFactories(int empId, int factories) {
-        alienFactories[empId] += factories;
+        alienFactories[empId] = Math.max(0, alienFactories[empId] + factories);
     }
     /** Leave factories at a known robotic controls level. Mixed levels keep the lowest one. */
     public void addAlienFactories(int empId, int factories, int controls) {
@@ -566,6 +566,9 @@ public class Planet implements Base, IMappedObject, Serializable, ISystemsOption
     public Colony becomeColonized(Empire c) {
         if (founderId == Empire.NULL_ID)
             founderId = c.id;
+        // if the planet changes hands directly, the previous owner's factories stay behind
+        if ((colony != null) && (colony.empire() != c))
+            addAlienFactories(colony.empire().id, (int) colony.industry().factories());
         colony = new Colony(c, this);
         colony.industry().inheritFactories(c, TechRoboticControls.BASE_ROBOT_CONTROLS);
         removeAlienFactories(c.id);
