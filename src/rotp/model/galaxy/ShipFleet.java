@@ -191,7 +191,7 @@ public class ShipFleet extends FleetBase {
 				(launchTime() == galaxy().currentTime() || launchTime() == NOT_LAUNCHED); 
 	}
 	public boolean hasDestination()			{ return destSysId() != StarSystem.NULL_ID; }
-	public List<StarSystem> allowedRetreatSystems()	{ return empire().allowedRetreatSystems(system()); }
+	public List<StarSystem> allowedRetreatSystems()	{ return empire().allowedRetreatSystems(system(), range()); }
 	@Override public boolean visibleTo(int empireId)	{
 		if (empireId == empId())
             return true;
@@ -565,7 +565,7 @@ public class ShipFleet extends FleetBase {
 			if (-id == lastDestIdTest)
 				return false;
 		}
-		if (empire().allowedToRetreatTo(system(), galaxy().system(id))) {
+		if (empire().allowedToRetreatTo(system(), galaxy().system(id), range())) {
 			lastDestIdTest = id;
 			return true;
 		}
