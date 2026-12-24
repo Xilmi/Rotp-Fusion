@@ -305,7 +305,9 @@ final class TransferReserveUI extends BasePanel implements MouseListener, MouseW
 		playerRsv = empire.budget().unusedPlayerReserves();
 		if (isPlayer)
 			playerRsv += subsidies;
-		int ticks = (int) Math.ceil(MAX_TICKS * neededRsv/playerRsv);
+		// Round down: rounding up can allocate up to one tick more than the colony
+		// can use, leaving it parked at that colony instead of in the treasury.
+		int ticks = (int) Math.floor(MAX_TICKS * neededRsv/playerRsv);
 		setAmt(ticks);
 	}
 	void clear()	{
