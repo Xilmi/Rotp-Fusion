@@ -2299,7 +2299,10 @@ public class PlanetsUI extends BasePanel implements SystemViewer {
     private final class ColonyTransferFunds extends BasePanel implements MouseListener, MouseMotionListener {
         private static final long serialVersionUID = 1L;
         private SystemPanel parent;
-		private final AdviceBox transferBox = new AdviceBox();
+		private final AdviceBox transferBox  = new AdviceBox();
+		private final AdviceBox reclaimBox   = new AdviceBox();
+		private final AdviceBox fillCapBox   = new AdviceBox();
+		private final AdviceBox boostProdBox = new AdviceBox();
         private Shape hoverBox;
 
         private final Color textColor = newColor(204,204,204);
@@ -2312,6 +2315,9 @@ public class PlanetsUI extends BasePanel implements SystemViewer {
             addMouseListener(this);
             addMouseMotionListener(this);
 			transferBox.init(this, null, null, "PLANETS_HELP_1E");
+			reclaimBox.init(this, null, null, "PLANETS_HELP_1E_RECLAIM");
+			fillCapBox.init(this, null, null, "PLANETS_HELP_1E_FILL_CAP");
+			boostProdBox.init(this, null, null, "PLANETS_HELP_1E_BOOST_PROD");
         }
         @Override
         public String textureName()    { return parent.subPanelTextureName(); }
@@ -2340,10 +2346,19 @@ public class PlanetsUI extends BasePanel implements SystemViewer {
                 drawString(g,line, x0, y0);
             }
             int buttonH = s30;
-            drawTransferButton(g, s5, h-buttonH-s5, w-s10, buttonH);
+            int gap     = s4;
+            int fullW   = w - s10;
+            int halfW   = (fullW - gap) / 2;
+            int topY    = h - buttonH*2 - gap - s5;
+            int botY    = h - buttonH - s5;
+            // top row: Transfer and Reclaim; bottom row: the two distribute buttons
+            drawButton(g, transferBox,  "PLANETS_COLONY_TRANSFER_BUTTON",   s5,              topY, halfW,              buttonH);
+            drawButton(g, reclaimBox,   "PLANETS_COLONY_RECLAIM_BUTTON",    s5 + halfW + gap, topY, fullW - halfW - gap, buttonH);
+            drawButton(g, fillCapBox,   "PLANETS_COLONY_FILL_CAP_BUTTON",   s5,              botY, halfW,              buttonH);
+            drawButton(g, boostProdBox, "PLANETS_COLONY_BOOST_PROD_BUTTON", s5 + halfW + gap, botY, fullW - halfW - gap, buttonH);
         }
-        private void drawTransferButton(Graphics2D g, int x, int y, int w, int h) {
-            transferBox.setBounds(x,y,w,h);
+        private void drawButton(Graphics2D g, AdviceBox box, String lblKey, int x, int y, int w, int h) {
+            box.setBounds(x,y,w,h);
             g.setColor(Color.blue);
 
             Stroke prev = g.getStroke();
@@ -2356,13 +2371,13 @@ public class PlanetsUI extends BasePanel implements SystemViewer {
             g.fillRect(x,y,w,h);
 
             Color c0 = palette.white;
-            if ((hoverBox == transferBox)
+            if ((hoverBox == box)
             && isButtonEnabled())
                 c0 = Color.yellow;
 
 
-            String lbl = text("PLANETS_COLONY_TRANSFER_BUTTON");
-            int fontSize = scaledFont(g, lbl, w-s10, 20, 14);
+            String lbl = text(lblKey);
+            int fontSize = scaledFont(g, lbl, w-s10, 20, 11);
             g.setFont(narrowFont(fontSize));
             int sw = g.getFontMetrics().stringWidth(lbl);
             int x0 = x+((w-sw)/2);
@@ -2381,6 +2396,130 @@ public class PlanetsUI extends BasePanel implements SystemViewer {
 				showTransferReservePane();
 			else
                 misClick();
+        }
+        // Return allocated (but not yet spent) reserve income from selected colonies back to the treasury.
+        private void reclaimClicked() {
+            Empire pl = player();
+            boolean anyReclaimed = false;
+            for (StarSystem sys : selectedSystems()) {
+                Colony col = sys.colony();
+                if (col == null) continue;
+                float income = col.reserveIncome();
+                if (income <= 0) continue;
+                col.adjustReserveIncome(-income);
+                pl.addToTreasury(income);
+                col.governIfNeeded();
+                anyReclaimed = true;
+            }
+            if (anyReclaimed) softClick(); else misClick();
+            PlanetsUI.this.repaint();
+        }
+        // "Fill by % Cap": colonies with the lowest production as a percentage of their
+        // maximum production (production capacity) are served first; each one gets as
+        // much reserve as it can absorb before moving to the next.
+        private void distributeFillByCapacity() {
+            Empire pl = player();
+            if ((int) pl.totalReserve() <= 0) { misClick(); return; }
+            List<Colony> colonies = new ArrayList<>();
+            for (StarSystem sys : allSystems()) {
+                Colony col = sys.colony();
+                if (col != null && col.maxReserveNeeded() > 0)
+                    colonies.add(col);
+            }
+            colonies.sort((a, b) -> Float.compare(a.currentProductionCapacity(), b.currentProductionCapacity()));
+
+            boolean anyAllocated = false;
+            for (Colony col : colonies) {
+                if (pl.totalReserve() <= 0) break;
+                int needed = (int) col.maxReserveNeeded();
+                if (needed <= 0) continue;
+                int amount = (int) Math.min(needed, pl.totalReserve());
+                pl.allocateReserve(col, amount);
+                col.governIfNeeded();
+                anyAllocated = true;
+            }
+            if (anyAllocated) softClick(); else misClick();
+            PlanetsUI.this.repaint();
+        }
+        // "Boost Lowest Prod": repeatedly raise the colonies with the lowest production (BC)
+        // up to the next-lowest production level, splitting evenly within a tier, until the
+        // reserve is used up or every colony has absorbed all the reserve it can.
+        //
+        // Values are truncated to int so that tier steps (nextProd - minProd) are whole
+        // numbers >= 1; with floats, fractional steps truncated to 0 BC and looped forever.
+        private void distributeBoostLowestProduction() {
+            Empire pl = player();
+            if ((int) pl.totalReserve() <= 0) { misClick(); return; }
+            List<Colony> colonies = new ArrayList<>();
+            for (StarSystem sys : allSystems()) {
+                Colony col = sys.colony();
+                if (col != null)
+                    colonies.add(col);
+            }
+            int reserve = (int) pl.totalReserve();
+            int n = colonies.size();
+            int[] prod        = new int[n]; // base production (BC)
+            int[] reserveRoom = new int[n]; // reserve this colony can still absorb
+            int[] alloc       = new int[n];
+            for (int i = 0; i < n; i++) {
+                prod[i]        = (int) colonies.get(i).production();
+                reserveRoom[i] = (int) colonies.get(i).maxReserveNeeded();
+            }
+            while (reserve > 0) {
+                // lowest effective production among colonies that can still absorb reserve
+                int minProd = Integer.MAX_VALUE;
+                for (int i = 0; i < n; i++)
+                    if (reserveRoom[i] > 0)
+                        minProd = Math.min(minProd, prod[i] + alloc[i]);
+                if (minProd == Integer.MAX_VALUE)
+                    break; // every colony is full
+                // next-higher effective production level to fill up to
+                int nextProd = Integer.MAX_VALUE;
+                for (int i = 0; i < n; i++) {
+                    int effective = prod[i] + alloc[i];
+                    if (effective > minProd)
+                        nextProd = Math.min(nextProd, effective);
+                }
+                // colonies sitting at the minimum that can still absorb reserve
+                List<Integer> tier = new ArrayList<>();
+                for (int i = 0; i < n; i++)
+                    if (reserveRoom[i] > 0 && prod[i] + alloc[i] == minProd)
+                        tier.add(i);
+                // BC per colony to reach nextProd (all the reserve if this is the top tier)
+                int fillPerColony = (nextProd == Integer.MAX_VALUE) ? reserve : (nextProd - minProd);
+                if (fillPerColony * tier.size() <= reserve) {
+                    for (int i : tier) {
+                        int give = Math.min(fillPerColony, reserveRoom[i]);
+                        alloc[i] += give;
+                        reserveRoom[i] -= give;
+                        reserve -= give;
+                    }
+                }
+                else {
+                    // Not enough to lift the whole tier: split evenly. Colonies that fill up
+                    // absorb less; the outer loop redistributes the leftover.
+                    int perColony = reserve / tier.size();
+                    int remainder = reserve % tier.size();
+                    for (int i : tier) {
+                        int give = Math.min(perColony + (remainder > 0 ? 1 : 0), reserveRoom[i]);
+                        if (remainder > 0) remainder--;
+                        alloc[i] += give;
+                        reserveRoom[i] -= give;
+                        reserve -= give;
+                    }
+                }
+            }
+            boolean anyAllocated = false;
+            for (int i = 0; i < n; i++) {
+                if (alloc[i] > 0) {
+                    Colony col = colonies.get(i);
+                    pl.allocateReserve(col, alloc[i]);
+                    col.governIfNeeded();
+                    anyAllocated = true;
+                }
+            }
+            if (anyAllocated) softClick(); else misClick();
+            PlanetsUI.this.repaint();
         }
         @Override
         public void mouseClicked(MouseEvent arg0) { }
@@ -2406,6 +2545,12 @@ public class PlanetsUI extends BasePanel implements SystemViewer {
                 buttonClicked();
                 parent.repaint();
             }
+            else if (reclaimBox.contains(x,y))
+                reclaimClicked();
+            else if (fillCapBox.contains(x,y))
+                distributeFillByCapacity();
+            else if (boostProdBox.contains(x,y))
+                distributeBoostLowestProduction();
         }
         @Override
         public void mouseDragged(MouseEvent arg0) {
@@ -2415,6 +2560,12 @@ public class PlanetsUI extends BasePanel implements SystemViewer {
 			int y = e.getY();
 			if (transferBox.contains(x,y))
 				hoverBox = hoverBox(transferBox, hoverBox);
+			else if (reclaimBox.contains(x,y))
+				hoverBox = hoverBox(reclaimBox, hoverBox);
+			else if (fillCapBox.contains(x,y))
+				hoverBox = hoverBox(fillCapBox, hoverBox);
+			else if (boostProdBox.contains(x,y))
+				hoverBox = hoverBox(boostProdBox, hoverBox);
 			else
 				hoverBox = hoverBox(null, hoverBox);
 		}

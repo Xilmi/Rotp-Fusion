@@ -1477,7 +1477,10 @@ PLANETS_TRANSFER_ACCEPT_HELP	| Transfer the selected amount to the colony reserv
 
 PLANETS_COLONY_TRANSFER_TITLE	| Transfer Funds
 PLANETS_COLONY_TRANSFER_DETAIL	| Transfer funds from the empire's treasury to increase this colony's production.
-PLANETS_COLONY_TRANSFER_BUTTON	| Transfer Funds From Treasury
+PLANETS_COLONY_TRANSFER_BUTTON	| Transfer Funds
+PLANETS_COLONY_RECLAIM_BUTTON     | Reclaim
+PLANETS_COLONY_FILL_CAP_BUTTON    | Fill by % Cap
+PLANETS_COLONY_BOOST_PROD_BUTTON  | Boost Lowest Prod
 
 PLANETS_SHOW_ACCRUED_COL		| Show →PLANETS_LIST_ACCRUED← Column: %1
 PLANETS_SHOW_ACCRUED_COL_DESC	| To display the “→PLANETS_LIST_ACCRUED←” column on the “Military” tab of the “Colonies” panel.
@@ -1555,6 +1558,9 @@ PLANETS_HELP_1BUD				| Budget <br> Click this tab to show budgeted data for colo
 PLANETS_HELP_1C					| Military <br>Click this tab to show military data for colonies.
 PLANETS_HELP_1D                   | Colony spending can be adjusted as on main screen.
 PLANETS_HELP_1E                   | Increase colony production by up to 100% by transferring funds from the empire treasury.
+PLANETS_HELP_1E_RECLAIM           | Return the reserve funds allocated to the selected colonies, and not yet spent, to the empire treasury.
+PLANETS_HELP_1E_FILL_CAP          | Distribute the treasury to all colonies, starting with the colony whose production is the lowest percentage of its maximum production. Each colony receives as much as it can use before the next one is served.
+PLANETS_HELP_1E_BOOST_PROD        | Distribute the treasury to all colonies by raising the lowest production first: the colonies with the lowest production are brought up to the next lowest, then together to the next level, until the treasury is used up or no colony can use more.
 PLANETS_HELP_1F                   | Total Income for your empire.<br>Trade income are redistributed to the colonies proportionally to their production.
 PLANETS_HELP_1G                   | Total Spending for your empire expressed as a pct. of income.
 PLANETS_HELP_1H                   | Levy a tax on your colonies to add to the empire treasury. Optionally restrict this tax to only colonies that have completed their Ecology, Industry and Defense spending.
