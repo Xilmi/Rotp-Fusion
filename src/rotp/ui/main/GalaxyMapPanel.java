@@ -725,6 +725,15 @@ public class GalaxyMapPanel extends BasePanel implements IMapOptions, ActionList
         Color normalBackground = emp.empireRangeColor();
         boolean isPlayer = emp.isPlayer();
 
+        // If either cached area was invalidated (e.g. by a scale change), it will be
+        // rebuilt below using the current (already correct) center/scale. Any pending
+        // pan offset predates that rebuild and must not also be applied as a translation,
+        // or the freshly-built area gets shifted a second time.
+        if ((scoutRangeArea == null) || (shipRangeArea == null)) {
+            areaOffsetX = 0;
+            areaOffsetY = 0;
+        }
+
         // draw extended range
         List<StarSystem> systems = pl.systemsForCivNoSpy(emp.id);
         List<StarSystem> alliedSystems = new ArrayList<>();
