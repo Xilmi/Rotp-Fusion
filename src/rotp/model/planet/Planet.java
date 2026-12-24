@@ -339,7 +339,7 @@ public class Planet implements Base, IMappedObject, Serializable, ISystemsOption
     }
     public int alienFactories(int empId)  { return alienFactories[empId]; }
     public void addAlienFactories(int empId, int factories) {
-        alienFactories[empId] += factories;
+        alienFactories[empId] = Math.max(0, alienFactories[empId] + factories);
     }
     public void removeAlienFactories(int empId) { alienFactories[empId] = 0; }
     public int numAlienFactories() {
@@ -536,6 +536,9 @@ public class Planet implements Base, IMappedObject, Serializable, ISystemsOption
     public Colony becomeColonized(Empire c) {
         if (founderId == Empire.NULL_ID)
             founderId = c.id;
+        // if the planet changes hands directly, the previous owner's factories stay behind
+        if ((colony != null) && (colony.empire() != c))
+            addAlienFactories(colony.empire().id, (int) colony.industry().factories());
         colony = new Colony(c, this);
         colony.industry().factories(alienFactories(c.id));
         removeAlienFactories(c.id);
