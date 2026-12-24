@@ -1167,6 +1167,8 @@ public final class Colony implements Base, IMappedObject, Serializable {
     public boolean isHomeworld()      { return ((empire != null) && (empire.homeSysId() == starSystem().id)); }
     public boolean isCapital()        { return ((empire != null) && (empire.capitalSysId() == starSystem().id)); }
     public float workingPopulation() { return population() - inTransport(); }
+    /** Price of buying one population on this colony (Planet environment option). */
+    public float popPurchaseCost()   { return tech().populationCost() * planet().popPurchaseCostFactor(empire); }
 	private float usedFactories()		{ return usedFactories(workingPopulation()); }
 	private float usedFactories(float pop)	{ return (int) min(industry().factories(), pop * industry().effectiveRobotControls()); }
 	public float nextTotalIncome()	{ // total Income After Next Turn Transports
@@ -2499,7 +2501,7 @@ public final class Colony implements Base, IMappedObject, Serializable {
         if (Math.ceil(Math.min(1, maxIndBC / totalBC) * MAX_TICKS) != maxIndAll)
             maxIndBC *= indFactor;
         float remainingBC = Math.max(totalBC - cleanupCost, 0);  // BC remaining to allocate
-        float popCost = tech().populationCost();
+        float popCost = popPurchaseCost();
         float factoryCost = industry().newFactoryCost() * indFactor;
         float robotControls = industry().effectiveRobotControls();
         if(empire().ignoresFactoryRefit())
@@ -2666,10 +2668,10 @@ public final class Colony implements Base, IMappedObject, Serializable {
 
             // room left we can grow
             maxGrowth = Math.max(maxGrowth - popGrowth, 0);
-            float workerROI = empire.tech().populationCost() / empire.workerProductivity();
+            float workerROI = popPurchaseCost() / empire.workerProductivity();
             float popGrowthROI = Float.MAX_VALUE;
             if (normalPopGrowth() > 0)
-                popGrowthROI = empire.tech().populationCost() / normalPopGrowth();
+                popGrowthROI = popPurchaseCost() / normalPopGrowth();
             maxGrowth = min(0, maxGrowth, industry().factories() / empire.maxRobotControls() - workingPopulation() - normalPopGrowth());
             if(popGrowthROI > workerROI 
             		|| gov.legacyGrowthMode() || terraformEarly
@@ -2883,7 +2885,7 @@ public final class Colony implements Base, IMappedObject, Serializable {
 		float industryBC = totalIncome() * allocation(Colony.INDUSTRY)/MAX_TICKS;
 		float factoryNetCost = industry().bestFactoryCost(industryBC) / planet().productionAdj();
 		float factoryNetROI	 = factoryNetProductivity() / factoryNetCost;
-		float workerToFactoryROI = empire.workerProductivity() / tech().populationCost() / factoryNetROI;
+		float workerToFactoryROI = empire.workerProductivity() / popPurchaseCost() / factoryNetROI;
 		float workerToFactoryROILimit = gov.workerToFactoryROILimit();
 		return workerToFactoryROI > workerToFactoryROILimit;
 	}

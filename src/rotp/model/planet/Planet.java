@@ -35,6 +35,7 @@ import rotp.model.galaxy.NamedObject;
 import rotp.model.galaxy.ShipFleet;
 import rotp.model.galaxy.StarSystem;
 import rotp.model.game.GameSession;
+import rotp.model.game.IInGameOptions;
 import rotp.model.game.ISystemsOptions;
 import rotp.model.tech.TechAtmosphereEnrichment;
 import rotp.model.tech.TechSoilEnrichment;
@@ -570,6 +571,47 @@ public class Planet implements Base, IMappedObject, Serializable, ISystemsOption
             default: return 1;
         }
     }
+    /**
+     * Planet environment multiplier on natural population growth for civ.
+     * Species with the ignoresPlanetEnvironment() trait (Silicoids, and any species
+     * with ignoreEco Limited or All) get no penalty; with the "Silicoids equal" and
+     * "cost follows growth" Planet environment options they still get the Fertile
+     * and Gaia bonuses.
+     */
+    public float environmentGrowthFactor(Empire civ) {
+        if (civ == null || !civ.ignoresPlanetEnvironment())
+            return growthAdj();
+        switch (options().selectedPlanetEnvironment()) {
+            case IInGameOptions.PLANET_ENV_SILICOID_EQUAL:
+            case IInGameOptions.PLANET_ENV_GROWTH_COST:
+                return max(1, growthAdj());
+            default:
+                return 1;
+        }
+    }
+    /**
+     * Multiplier on the price of buying population on this planet for civ,
+     * according to the Planet environment option.
+     */
+    public float popPurchaseCostFactor(Empire civ) {
+        float factor;
+        switch (options().selectedPlanetEnvironment()) {
+            case IInGameOptions.PLANET_ENV_ENVIRONMENTAL:
+                if (civ != null && civ.ignoresPlanetEnvironment())
+                    return 1;
+                factor = growthAdj();
+                break;
+            case IInGameOptions.PLANET_ENV_SILICOID_EQUAL:
+                factor = growthAdj();
+                break;
+            case IInGameOptions.PLANET_ENV_GROWTH_COST:
+                factor = (civ == null ? 1 : civ.growthRateMod()) * environmentGrowthFactor(civ);
+                break;
+            default:
+                return 1;
+        }
+        return factor > 0 ? 1 / factor : 1;
+    }
     public float ultimateMaxSize() { return isColonized() ? colony.ultimateMaxSize() : baseSize(); }
     public float maxSize()         { return isColonized() ? colony.maxSize() : baseSize(); }
 //    public float maxSizeAfterSoilAtmoTform() {
@@ -616,8 +658,7 @@ public class Planet implements Base, IMappedObject, Serializable, ISystemsOption
         }
         if (civ != null) {
             baseGrowthRate *= civ.growthRateMod();
-            if (!civ.ignoresPlanetEnvironment())
-                baseGrowthRate *= growthAdj();
+            baseGrowthRate *= environmentGrowthFactor(civ);
         }
 
         // always at least .1 base growth in pop

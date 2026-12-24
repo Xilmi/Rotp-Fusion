@@ -280,10 +280,10 @@ public final class ColonyEcology extends ColonySpendingCategory {
         populationGrowthCompleted = false;
         newPurchasedPopulation = 0;
         if (newBC > 0) {
-            newPurchasedPopulation = newBC / tr.populationCost();
+            newPurchasedPopulation = newBC / colony().popPurchaseCost();
             newPurchasedPopulation = min(newPurchasedPopulation,(p.currentSize() - c.population() + c.inTransport() - newGrownPopulation));
             newPurchasedPopulation = max(newPurchasedPopulation,0);
-            newBC -= (newPurchasedPopulation* tr.populationCost());
+            newBC -= (newPurchasedPopulation* colony().popPurchaseCost());
         }
         return newBC;
 	}
@@ -480,7 +480,7 @@ public final class ColonyEcology extends ColonySpendingCategory {
 		final float maxPopSize = colony.maxSize();
 		final float newPopPurchaseable = getNewPopPurchasableShortTerm();
 		if (newPopPurchaseable > 0) {
-			final float newPopCost = tr.populationCost();
+			final float newPopCost = colony().popPurchaseCost();
 			float cost = newPopPurchaseable * newPopCost;
 			final float cloned = min(newPopPurchaseable, pv.bc/newPopCost);
 			final float pop = afterGrowth + cloned;
@@ -571,7 +571,7 @@ public final class ColonyEcology extends ColonySpendingCategory {
 	private float deductPopulationCost(float totalBC, TechTree tr)	{
         float newPopPurchaseable = getNewPopPurchasableShortTerm();
         if (newPopPurchaseable > 0) {
-            float growthCost = newPopPurchaseable * tr.populationCost();
+            float growthCost = newPopPurchaseable * colony().popPurchaseCost();
             if (totalBC < growthCost)
                 return Float.NaN;
             totalBC -= growthCost;
@@ -585,7 +585,7 @@ public final class ColonyEcology extends ColonySpendingCategory {
         float newPopPurchaseable = maxPopSize - colony.workingPopulation() - colony.normalPopGrowth();
         switch (options().selectedPopGrowthFactor()) {
             case "Reduced":
-                newPopPurchaseable = min(newPopPurchaseable, maxPopSize/tech().populationCost());
+                newPopPurchaseable = min(newPopPurchaseable, maxPopSize/colony().popPurchaseCost());
         }
         if (newPopPurchaseable < 0) {
             return 0;
@@ -597,7 +597,7 @@ public final class ColonyEcology extends ColonySpendingCategory {
         float newPopPurchaseable = maxPopSize - colony.expectedPopulationLongTerm();
         switch (options().selectedPopGrowthFactor()) {
             case "Reduced":
-                newPopPurchaseable = min(newPopPurchaseable, maxPopSize/tech().populationCost());
+                newPopPurchaseable = min(newPopPurchaseable, maxPopSize/colony().popPurchaseCost());
         }
         if (newPopPurchaseable < 0)
             return 0;
@@ -607,7 +607,7 @@ public final class ColonyEcology extends ColonySpendingCategory {
         // cost to terraform planet
         float tform = terraformSpendingNeeded();
         // try to buy new population
-        float newPopCost = getNewPopPurchasableLongTerm(targetPopPct) * tech().populationCost();
+        float newPopCost = getNewPopPurchasableLongTerm(targetPopPct) * colony().popPurchaseCost();
         newPopCost = max(0,newPopCost);
         return tform + newPopCost;
     }
@@ -743,7 +743,7 @@ public final class ColonyEcology extends ColonySpendingCategory {
 		float needed = terraformSpendingNeeded();
 		float popToBuy = getNewPopPurchasableLongTerm(gws.targetPopPctToBuy);
 		if (popToBuy>0)
-			needed += popToBuy * tech().populationCost();
+			needed += popToBuy * colony().popPurchaseCost();
 		float pctNeeded = min(1, needed / gws.totalIncome);
 		int ticks = ceil(pctNeeded * MAX_TICKS);
 		return max(cleaned, ticks);

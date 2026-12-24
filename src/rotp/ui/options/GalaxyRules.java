@@ -16,6 +16,7 @@ final class GalaxyRules extends AbstractOptionsSubUI {
 		map.add(new SafeListParam(Arrays.asList(
 				new ParamTitle("PLANET_RULES"),
 				popGrowthFactor,
+				planetEnvironment,
 				terraforming,
 				colonizing,
 				researchRate
@@ -71,7 +72,8 @@ final class GalaxyRules extends AbstractOptionsSubUI {
 						realNebulaShape,
 						realNebulaeOpacity,
 						researchRate,
-						popGrowthFactor
+						popGrowthFactor,
+						planetEnvironment
 						));
 		return majorList;
 	}

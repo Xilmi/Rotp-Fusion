@@ -34,6 +34,18 @@ public interface IInGameOptions extends IRandomEvents, IConvenienceOptions, ICom
 			.put("Reduced",		MOD_UI + "POP_GROWTH_REDUCED");
 	default String selectedPopGrowthFactor()	{ return popGrowthFactor.get(); }
 
+	String PLANET_ENV_CLASSIC			= "CLASSIC";
+	String PLANET_ENV_ENVIRONMENTAL		= "ENVIRONMENTAL";
+	String PLANET_ENV_SILICOID_EQUAL	= "ENV_SILICOID_EQUAL";
+	String PLANET_ENV_GROWTH_COST		= "ENV_GROWTH_COST";
+	ParamList planetEnvironment	= new ParamList(MOD_UI, "PLANET_ENVIRONMENT", PLANET_ENV_CLASSIC)
+			.showFullGuide(true)
+			.put(PLANET_ENV_CLASSIC,		MOD_UI + "PLANET_ENVIRONMENT_CLASSIC")
+			.put(PLANET_ENV_ENVIRONMENTAL,	MOD_UI + "PLANET_ENVIRONMENT_ENVIRONMENTAL")
+			.put(PLANET_ENV_SILICOID_EQUAL,	MOD_UI + "PLANET_ENVIRONMENT_SILICOID_EQUAL")
+			.put(PLANET_ENV_GROWTH_COST,	MOD_UI + "PLANET_ENVIRONMENT_GROWTH_COST");
+	default String selectedPlanetEnvironment()	{ return planetEnvironment.get(); }
+
 	ParamList targetBombard					= new ParamList(MOD_UI, "TARGET_BOMBARD", "None")
 			.showFullGuide(true)
 			.put("None",	MOD_UI + "TARGET_BOMBARD_NONE")

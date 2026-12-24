@@ -90,7 +90,7 @@ public final class GovWorksheet {
 		cleanupCost		= Math.min(c.wasteCleanupCost(workingPop), totalIncome);
 		planetProdAdj	= p.productionAdj();
 		factoryNetYield	= c.factoryNetProductivity();
-		workerBaseROI	= e.workerProductivity() / tech.populationCost();
+		workerBaseROI	= e.workerProductivity() / c.popPurchaseCost();
 		boolean buildingStargate	= c.allocation(Colony.SHIP) > 0 &&
 				shipyard.design().equals(e.shipLab().stargateDesign()) &&
 				!shipyard.stargateCompleted();
