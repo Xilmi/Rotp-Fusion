@@ -3998,6 +3998,14 @@ SETTINGS_MOD_PERSISTENT_RNG              | GAL persistant : %1
 
 SETTINGS_MOD_ALLOW_SPECIES_DETAILS_DESC  | Dans le panneau de diplomatie de l’Empire, permet ou interdit de demander des informations plus détaillées sur les espèces.
 SETTINGS_MOD_ALLOW_SPECIES_DETAILS       | Autoriser les détails de l’espèce : %1
+SETTINGS_MOD_EMPIRE_VIEW_MODE_DESC       | Ajoute un bouton Vue de l’empire sur l’écran de statut des Races, montrant la carte de la galaxie centrée sur l’empire sélectionné avec son territoire et sa portée.
+SETTINGS_MOD_EMPIRE_VIEW_MODE            | Vue de l’empire : %1
+SETTINGS_MOD_EMPIRE_VIEW_MODE_OFF_DESC   | Pas de bouton Vue de l’empire (jeu standard).
+SETTINGS_MOD_EMPIRE_VIEW_MODE_OFF        | Désactivée
+SETTINGS_MOD_EMPIRE_VIEW_MODE_PLAYER_DESC| La carte ne montre que ce que vous savez de cet empire : les systèmes que vous savez lui appartenir.
+SETTINGS_MOD_EMPIRE_VIEW_MODE_PLAYER     | Vos connaissances
+SETTINGS_MOD_EMPIRE_VIEW_MODE_OWN_DESC   | La carte est dessinée du point de vue de cet empire : tous ses systèmes et tout ce qu’il a exploré.<br>Cela révèle des informations que vous n’avez peut-être pas découvertes vous-même.
+SETTINGS_MOD_EMPIRE_VIEW_MODE_OWN        | Point de vue de l’empire
 
 SETTINGS_MOD_SHOW_PENDING_ORDERS_DESC    | Les catégories de dépenses ayant des commandes en attente (données après la mise à jour technologique) sont surlignées en bleu.
 SETTINGS_MOD_SHOW_PENDING_ORDERS         | Afficher les ordres : %1
@@ -5704,6 +5712,7 @@ RACES_MILITARY_WEAPONS            | Armes
 RACES_MILITARY_SPECIALS           | Appareils spéciaux
 
 RACES_STATUS_THE_EMPIRE           | [alien_empire]
+RACES_STATUS_EMPIRE_VIEW          | Vue de l'Empire
 RACES_STATUS_VS                   | vs.
 RACES_STATUS_KNOWN_EMPIRES        | %1 empires connus
 RACES_STATUS_HISTORY              | Afficher l’historique [alien_raceadjecF]

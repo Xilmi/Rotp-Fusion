@@ -3998,6 +3998,14 @@ SETTINGS_MOD_PERSISTENT_RNG              | Persistent RNG: %1
 
 SETTINGS_MOD_ALLOW_SPECIES_DETAILS_DESC  | In the Empire Diplomacy panel, allows or prohibits calling for more detailed species information.
 SETTINGS_MOD_ALLOW_SPECIES_DETAILS       | Allow Species Details: %1
+SETTINGS_MOD_EMPIRE_VIEW_MODE_DESC       | Adds an Empire View button on the Races status screen, showing the galaxy map framed on the selected empire with its territory and range.
+SETTINGS_MOD_EMPIRE_VIEW_MODE            | Empire View: %1
+SETTINGS_MOD_EMPIRE_VIEW_MODE_OFF_DESC   | No Empire View button (standard game).
+SETTINGS_MOD_EMPIRE_VIEW_MODE_OFF        | Off
+SETTINGS_MOD_EMPIRE_VIEW_MODE_PLAYER_DESC| The map shows only what you know about that empire: the systems you know belong to it.
+SETTINGS_MOD_EMPIRE_VIEW_MODE_PLAYER     | Your knowledge
+SETTINGS_MOD_EMPIRE_VIEW_MODE_OWN_DESC   | The map is drawn from that empire's own point of view: all its systems, and everything it has scouted.<br>This reveals information you may not have discovered yourself.
+SETTINGS_MOD_EMPIRE_VIEW_MODE_OWN        | Empire's own view
 
 SETTINGS_MOD_SHOW_PENDING_ORDERS_DESC    | Spending categories having pending orders (Given after Technology update) are highlighted in blue.
 SETTINGS_MOD_SHOW_PENDING_ORDERS         | Show Colony Orders: %1
@@ -5704,6 +5712,7 @@ RACES_MILITARY_WEAPONS            | Weapons
 RACES_MILITARY_SPECIALS           | Special Devices
 
 RACES_STATUS_THE_EMPIRE           | The [alien_empire]
+RACES_STATUS_EMPIRE_VIEW          | Empire View
 RACES_STATUS_VS                   | vs.
 RACES_STATUS_KNOWN_EMPIRES        | %1 Known Empires
 RACES_STATUS_HISTORY              | Show [alien_race] History

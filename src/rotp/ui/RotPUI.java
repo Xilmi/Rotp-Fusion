@@ -91,6 +91,7 @@ import rotp.ui.planets.ColonizePlanetUI;
 import rotp.ui.planets.ColonyViewUI;
 import rotp.ui.planets.GroundBattleUI;
 import rotp.ui.planets.PlanetsUI;
+import rotp.ui.races.EmpireViewUI;
 import rotp.ui.races.RacesUI;
 import rotp.ui.races.SabotageUI;
 import rotp.ui.tech.AllocateTechUI;
@@ -202,6 +203,7 @@ public final class RotPUI extends BasePanel implements ActionListener, KeyListen
     private final GroundBattleUI groundBattleUI = new GroundBattleUI();
     private final SabotageUI sabotageUI = new SabotageUI();
     private final HistoryUI historyUI = new HistoryUI();
+    private final EmpireViewUI empireViewUI = new EmpireViewUI();
     private final GNNUI gnnUI = new GNNUI();
     private final ColonizePlanetUI colonizePlanetUI = new ColonizePlanetUI();
     private final ColonyViewUI colonyViewUI = new ColonyViewUI();
@@ -690,6 +692,10 @@ public final class RotPUI extends BasePanel implements ActionListener, KeyListen
     public void selectHistoryPanel(int empId, boolean showAll) {
         historyUI.init(empId, showAll);
         enableGlassPane(historyUI);
+    }
+    public void selectEmpireViewPanel(int empId) {
+        empireViewUI.init(empId);
+        enableGlassPane(empireViewUI);
     }
     public void selectGroundBattlePanel(Colony c, Transport tr) {
         session().pauseNextTurnProcessing("Show Ground Battle");

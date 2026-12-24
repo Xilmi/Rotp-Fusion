@@ -22,7 +22,8 @@ final class IronmanOptions extends AbstractOptionsSubUI {
 				new ParamTitle("IRONMAN_CUSTOM"),
 				ironmanNoLoad,
 				ironmanLoadDelay,
-				allowSpeciesDetails
+				allowSpeciesDetails,
+				empireViewMode
 				)));
 		map.add(new SafeListParam(Arrays.asList(
 				new ParamTitle("IRONMAN_RANDOM"),

@@ -100,6 +100,9 @@ public interface IMapHandler {
     default public void drawAlerts(Graphics2D g)         { }
 
     default Empire empireBoundaries()                    { return Empire.thePlayer(); }
+    // whose knowledge/fog-of-war the map is rendered from; overridden by views
+    // that show another empire's own point of view (e.g. EmpireViewUI)
+    default Empire viewpointEmpire()                     { return Empire.thePlayer(); }
     default public float systemClickRadius()             { return 1.0f; }
     default public boolean showYear()                    { return true; }
 //    default Color flagColor(StarSystem s)                { return Empire.thePlayer().sv.flagColor(s.id); } // BR: Not used!
