@@ -155,7 +155,10 @@ public class Transport extends FleetBase {
         return empire != e;
     }
 
-    public void launch()    {
+    public void launch()    { launch(galaxy().currentTime()); }
+    /** Launch with the given launch time; used to launch after production but
+     *  as of the start of the turn, so that arrival dates are unchanged. */
+    public void launch(float time)    {
         if (launched())
             return;
 
@@ -170,7 +173,7 @@ public class Transport extends FleetBase {
         // one last sanity check on size
 		size(min(size(), (int) Math.ceil(from.colony().population())));
 		originalSize = size();
-        launchTime = gal.currentTime();
+        launchTime = time;
         targetEmp = dest.empire();
         speed = empire.tech().transportTravelSpeed();
         combatSpeed = empire.tech().transportCombatSpeed();
@@ -237,8 +240,9 @@ public class Transport extends FleetBase {
         float directTime = travelTimeAdjusted(dest);
         // set time is if we have travelSpeed already set, by synching transports
         float setTime = travelSpeed() > 0 ? distanceTo(dest)/travelSpeed() : directTime;
-        // take the worst time
-        return galaxy().currentTime() + max(setTime, directTime);
+        // take the worst time; once launched, the trip starts at the launch time
+        float startTime = launched() ? launchTime : galaxy().currentTime();
+        return startTime + max(setTime, directTime);
     }
     void joinWith(Transport tr) {
 		size(size() + tr.size());

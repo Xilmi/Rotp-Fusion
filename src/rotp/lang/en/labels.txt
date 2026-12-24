@@ -3375,6 +3375,7 @@ SETTINGS_MOD_POP_GROWTH_REDUCED      | Reduced
 SETTINGS_MOD_POP_GROWTH_REDUCED_DESC | Pop Growth 1/2, Pop purchase cost 2x, Pop purchase capped at a value equal to the max size of the colony
 
 HEADERS_RETREAT_RULES					| ~~~ RETREAT RULES ~~~
+HEADERS_TRANSPORT_RULES					| ~~~ TRANSPORT RULES ~~~
 HEADERS_RETREAT_RULES_DESC				| Galaxy map retreating fleets parameters.
 SETTINGS_MOD_RETREAT_DESTINATION		| Retreat Destination: %1
 SETTINGS_MOD_RETREAT_DESTINATION_DESC	| What are the possible destinations of the retreating fleets?
@@ -4188,6 +4189,13 @@ SETTINGS_MOD_SCOUT_AND_COLONY_ONLY       | Minimal designs: %1
 
 SETTINGS_MOD_BOMBING_TARGET_DESC         | Limited Bombing: Stop Bombing the population level reach this limit. !!! Powerful weapons may still annihilate the population !!!
 SETTINGS_MOD_BOMBING_TARGET              | Bombing Limit: %1 pop
+SETTINGS_MOD_TRANSPORT_TIMING_DESC       | When population transports leave and land during turn processing.
+SETTINGS_MOD_TRANSPORT_TIMING_HELP       | When population transports leave and land during turn processing.<br><b>Classic</b>: transports leave before production, so the departing population does not work on the turn it is sent, and they land at the start of the turn, before fleets move and before space combat.<br><b>Work then travel</b>: the departing population works one last turn (the 1 BC per pop transport cost is paid), then the transports leave, with the same arrival date as in Classic. They land after space combat, facing whoever holds orbit after the battle, and start working on the following turn.
+SETTINGS_MOD_TRANSPORT_TIMING            | Transport timing: %1
+SETTINGS_MOD_TRANSPORT_TIMING_CLASSIC    | Classic
+SETTINGS_MOD_TRANSPORT_TIMING_WORK       | Work then travel
+SETTINGS_MOD_TRANSPORT_TIMING_CLASSIC_HELP| Transports leave before production and land at the start of the turn, before fleets move and before space combat.
+SETTINGS_MOD_TRANSPORT_TIMING_WORK_HELP  | The departing population works one last turn before leaving (paying 1 BC per pop). Transports land after space combat and work from the following turn. Arrival dates are unchanged.
 SETTINGS_MOD_TARGET_BOMBARD_DESC         | Sets who is allowed to use Limited Bombing. (scroll the mouse wheel to change)
 SETTINGS_MOD_TARGET_BOMBARD              | Allow Limited Bombard: %1
 SETTINGS_MOD_TARGET_BOMBARD_NONE         | None

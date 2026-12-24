@@ -934,6 +934,7 @@ public final class GameSession implements Base, Serializable {
                     GNNExpansionEvent.nextTurn();
                 }
                 gal.nextEmpireTurns();
+                gal.launchTransportsAfterProduction(); // "Work then travel" only
                 gal.clearSpaceMonsters();
                 forEachHumanEmpire(empire -> {
                     empire.setVisibleShips(true);
@@ -946,6 +947,7 @@ public final class GameSession implements Base, Serializable {
             }
             case INVASIONS -> {
                 gal.refreshAllEmpireViews();
+                gal.landTransportsAfterCombat(); // "Work then travel" only
                 gal.postNextTurn2();
             }
             case POST_COLONIZATION -> gal.postNextTurn3();
@@ -1604,6 +1606,7 @@ public final class GameSession implements Base, Serializable {
                         GNNExpansionEvent.nextTurn();
                     }
                     gal.nextEmpireTurns();
+                    gal.launchTransportsAfterProduction(); // "Work then travel" only
                     gal.clearSpaceMonsters();
                     forEachHumanEmpire(empire -> {
                         empire.setVisibleShips(true); // BR: To make the call to ufo tracking unique.
@@ -1636,6 +1639,7 @@ public final class GameSession implements Base, Serializable {
                 }
                 turnCoordinator().run(Phase.INVASIONS, () -> {
                     gal.refreshAllEmpireViews();
+                    gal.landTransportsAfterCombat(); // "Work then travel" only
                     gal.postNextTurn2(); // Ship and colonies interaction => Troop Invasion
                 });
 

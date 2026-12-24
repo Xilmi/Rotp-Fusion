@@ -118,11 +118,13 @@ public abstract class ColonySpendingCategory implements Base, Serializable {
 		final float nextTurnTr	= galaxy().friendlyPopApproachingSystemNextTurn(colony.starSystem());
 		final float longTermTr	= galaxy().friendlyPopApproachingSystem(colony.starSystem());
 		// Production
-		final float workingPop	= currentPop - sentPop + nextTurnTr;
+		// "Work then travel" timing: departing pop still works, incoming lands after production
+		final boolean workThenTravel = options().transportWorkThenTravel();
+		final float workingPop	= workThenTravel ? currentPop : currentPop - sentPop + nextTurnTr;
 		final float missingPop	= currentSize - currentPop + sentPop + longTermTr;
 		final float workerProd	= workingPop * empire().workerProductivity();
 		final float usedFact	= (int) min(colony.industry().factories(), workingPop * colony.industry().effectiveRobotControls());
-		final float nextProd	= workerProd + usedFact;
+		final float nextProd	= workerProd + usedFact - (workThenTravel ? sentPop : 0);
 		final float nextRsv		= min(nextProd, colony.reserveIncome());
 		final float raw2Net		= colony.totalProductionIncome() / colony.production();
 		final float nextIncome	= nextProd * raw2Net * incomeAdjust(); // We expect the same charge ratio

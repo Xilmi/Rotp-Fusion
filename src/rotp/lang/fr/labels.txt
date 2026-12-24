@@ -3375,6 +3375,7 @@ SETTINGS_MOD_POP_GROWTH_REDUCED      | Réduite
 SETTINGS_MOD_POP_GROWTH_REDUCED_DESC | Croissance démographique à 50 %, coût d’achat doublé, achat colons plafonné à une valeur égale à la taille maximale de la colonie
 
 HEADERS_RETREAT_RULES					| ~~~ RÈGLES DE RETRAITE ~~~
+HEADERS_TRANSPORT_RULES					| ~~~ RÈGLES DES TRANSPORTS ~~~
 HEADERS_RETREAT_RULES_DESC				| Paramètres des flottes en retraite sur la carte de la galaxie.
 SETTINGS_MOD_RETREAT_DESTINATION		| Destination de retraite : %1
 SETTINGS_MOD_RETREAT_DESTINATION_DESC	| Quelles sont les possibles destinations des flottes battant en retraite ?
@@ -4188,6 +4189,13 @@ SETTINGS_MOD_SCOUT_AND_COLONY_ONLY       | Vaisseaux essentiels: %1
 
 SETTINGS_MOD_BOMBING_TARGET_DESC         | Bombardement limité : Arrêtez de bombarder lorsque le niveau de la population atteint cette limite !!! De puissantes armes peuvent quand même anéantir la population !!!
 SETTINGS_MOD_BOMBING_TARGET              | Limite de bombardement : %1 pop
+SETTINGS_MOD_TRANSPORT_TIMING_DESC       | Moment du départ et de l’arrivée des transports de population pendant le traitement du tour.
+SETTINGS_MOD_TRANSPORT_TIMING_HELP       | Moment du départ et de l’arrivée des transports de population pendant le traitement du tour.<br><b>Classique</b> : les transports partent avant la production, la population qui part ne travaille donc pas le tour de l’envoi, et ils arrivent au début du tour, avant le mouvement des flottes et le combat spatial.<br><b>Travail puis voyage</b> : la population qui part travaille un dernier tour (le coût de transport de 1 BC par pop est payé), puis les transports partent, avec la même date d’arrivée qu’en Classique. Ils arrivent après le combat spatial, face à ceux qui contrôlent l’orbite après la bataille, et travaillent à partir du tour suivant.
+SETTINGS_MOD_TRANSPORT_TIMING            | Calendrier des transports : %1
+SETTINGS_MOD_TRANSPORT_TIMING_CLASSIC    | Classique
+SETTINGS_MOD_TRANSPORT_TIMING_WORK       | Travail puis voyage
+SETTINGS_MOD_TRANSPORT_TIMING_CLASSIC_HELP| Les transports partent avant la production et arrivent au début du tour, avant le mouvement des flottes et le combat spatial.
+SETTINGS_MOD_TRANSPORT_TIMING_WORK_HELP  | La population qui part travaille un dernier tour avant de partir (en payant 1 BC par pop). Les transports arrivent après le combat spatial et travaillent à partir du tour suivant. Les dates d’arrivée sont inchangées.
 SETTINGS_MOD_TARGET_BOMBARD_DESC         | Détermine qui est autorisé à limiter ses bombardements.
 SETTINGS_MOD_TARGET_BOMBARD              | Autoriser bombardement limité : %1
 SETTINGS_MOD_TARGET_BOMBARD_NONE         | Personne
