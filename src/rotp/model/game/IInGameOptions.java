@@ -590,6 +590,21 @@ public interface IInGameOptions extends IRandomEvents, IConvenienceOptions, ICom
 	default boolean allowPeaceTreaty()	{ return !specialPeaceTreaty.get().equalsIgnoreCase(PEACE_TREATY_ARMISTICE) ;}
 	default boolean isColdWarMode()		{ return specialPeaceTreaty.get().equalsIgnoreCase(PEACE_TREATY_COLD_WAR) ;}
 
+	String PACT_COLONIZE_NONE	= "NONE";
+	String PACT_COLONIZE_AI		= "AI";
+	String PACT_COLONIZE_ALL	= "ALL";
+	ParamList pactColonizeBlock	= new ParamList( MOD_UI, "PACT_COLONIZE_BLOCK", PACT_COLONIZE_NONE)
+			.showFullGuide(true)
+			.put(PACT_COLONIZE_NONE,	MOD_UI + "PACT_COLONIZE_BLOCK_NONE")
+			.put(PACT_COLONIZE_AI,		MOD_UI + "PACT_COLONIZE_BLOCK_AI")
+			.put(PACT_COLONIZE_ALL,		MOD_UI + "PACT_COLONIZE_BLOCK_ALL");
+	/** True if a pact partner's ships in orbit prevent this empire from colonizing there. */
+	default boolean pactBlocksColonization(boolean aiControlled)	{
+		String v = pactColonizeBlock.get();
+		return v.equalsIgnoreCase(PACT_COLONIZE_ALL)
+				|| (aiControlled && v.equalsIgnoreCase(PACT_COLONIZE_AI));
+	}
+
 	String DEVELOPED_ALL		= "ALL";
 	String DEVELOPED_NO_BASE	= "NO_BASES";
 	String DEVELOPED_INDUSTRY	= "INDUSTRY";

@@ -3981,6 +3981,14 @@ SETTINGS_MOD_SPECIAL_PEACE_TREATY_NOWAR_DESC  | Cela mettra fin à la guerre et 
 SETTINGS_MOD_SPECIAL_PEACE_TREATY_NOWAR       | Armistice
 SETTINGS_MOD_SPECIAL_PEACE_TREATY_TRUCE_DESC  | Il s’agit encore d’un traité de paix d’une durée normale de 10 à 15 ans.<br> Mais vous ne permettrez pas à cet empire de coloniser une planète que vous protégez avec une flotte armée en orbite. Et bien sûr, ils ne vous permettront pas non plus de le faire. Les IAs ne sont pas au courant de cette limitation, donc cette option pourrait perturber les plans de leur flotte.
 SETTINGS_MOD_SPECIAL_PEACE_TREATY_TRUCE       | Guerre froide
+SETTINGS_MOD_PACT_COLONIZE_BLOCK_DESC         | Choisir si une flotte peut coloniser un système où un empire avec lequel elle a un pacte de non-agression a aussi des vaisseaux en orbite.
+SETTINGS_MOD_PACT_COLONIZE_BLOCK              | Pacte bloque la colonisation : %1
+SETTINGS_MOD_PACT_COLONIZE_BLOCK_NONE_DESC    | Aucun changement : les vaisseaux en orbite d’un partenaire de pacte n’empêchent pas la colonisation.
+SETTINGS_MOD_PACT_COLONIZE_BLOCK_NONE         | Aucun
+SETTINGS_MOD_PACT_COLONIZE_BLOCK_AI_DESC      | Les empires contrôlés par l’IA ne colonisent pas un système où un partenaire de pacte a des vaisseaux en orbite. Les joueurs humains ne sont pas limités.
+SETTINGS_MOD_PACT_COLONIZE_BLOCK_AI           | IA seulement
+SETTINGS_MOD_PACT_COLONIZE_BLOCK_ALL_DESC     | Aucun empire, humain ou IA, ne peut coloniser un système où un partenaire de pacte a des vaisseaux en orbite.<br>Si les deux partenaires y ont des vaisseaux, aucun ne peut coloniser.
+SETTINGS_MOD_PACT_COLONIZE_BLOCK_ALL          | Humains et IA
 
 SETTINGS_MOD_RESEARCH_MOO1_DESC          | OUI : recharger ne changera pas la probabilité de recherche<br>NON : vous pouvez essayer de recharger pour obtenir un nouveau jet de dés ! (RotP par défaut)
 SETTINGS_MOD_RESEARCH_MOO1               | Recherche Moo1: %1

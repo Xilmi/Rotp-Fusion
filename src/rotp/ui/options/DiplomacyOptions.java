@@ -17,7 +17,8 @@ final class DiplomacyOptions extends AbstractOptionsSubUI {
 		map.add(new SafeListParam(Arrays.asList(
 				new ParamTitle("RELATION_DIPLO"),
 				aiHostility,
-				specialPeaceTreaty
+				specialPeaceTreaty,
+				pactColonizeBlock
 				)));
 		map.add(new SafeListParam(Arrays.asList(
 				new ParamTitle("TECH_DIPLO"),

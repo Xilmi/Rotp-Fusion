@@ -415,14 +415,18 @@ public class ShipFleet extends FleetBase {
             return false;
     }
     void checkColonize() {
-        if ((system() != null) && isOrbiting())
-        	if (options().isColdWarMode()) {
-        		boolean dangerFleets = system().nonAlliedAlienShipsInOrbit(empire());
-        		if (!dangerFleets)
-        			empire().ai().checkColonize(system(), this);
-        	}
-        	else
-        		empire().ai().checkColonize(system(), this);
+        if ((system() != null) && isOrbiting()) {
+            if (options().pactBlocksColonization(empire().isAIControlled())
+                    && system().pactPartnerShipsInOrbit(empire()))
+                return;
+            if (options().isColdWarMode()) {
+                boolean dangerFleets = system().nonAlliedAlienShipsInOrbit(empire());
+                if (!dangerFleets)
+                    empire().ai().checkColonize(system(), this);
+            }
+            else
+                empire().ai().checkColonize(system(), this);
+        }
     }
     public boolean canColonizeSystem(StarSystem sys) {
         if ((sys == null) || sys.planet().type().isAsteroids())
