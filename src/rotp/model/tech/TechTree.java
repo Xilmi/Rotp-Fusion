@@ -974,11 +974,12 @@ public final class TechTree implements Base, Serializable {
         return 4 * factoryWasteMod() / wasteElimination();
     }
     public float maxFactoryCost() {
-        // ignoreFactoryRefit = always use RC2 has basis for factory cost
-        int controls = empire.ignoresFactoryRefit() ?  TechRoboticControls.BASE_ROBOT_CONTROLS : topRobotControls();
-        return newFactoryCost(controls);
+        return newFactoryCost(topRobotControls());
     }
     public float newFactoryCost(int controls) {
+        // species that ignore factory refit always pay the RC2 factory cost
+        if (empire.ignoresFactoryRefit())
+            controls = TechRoboticControls.BASE_ROBOT_CONTROLS;
         return bestFactoryCost() * controls / 2;
     }
     public int topRobotControls() { // BR: renamed from baseRobotControls... was misleading
