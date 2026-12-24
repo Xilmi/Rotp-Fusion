@@ -4120,9 +4120,17 @@ SETTINGS_MOD_COLOR_SET_GREY_DESC    | Ensemble alternatif de couleurs sombres.
 SETTINGS_MOD_REAL_NEBULAE_SIZE_DESC  | Utilisez des images de nébuleuses réelles avec ce facteur de résolution.<br>La distribution des nébuleuses réelles ne se chevauche pas.
 SETTINGS_MOD_REAL_NEBULAE_SIZE       | Nébuleuses réelles : %1
 SETTINGS_MOD_REAL_NEBULAE_NO         | Non
-SETTINGS_MOD_REAL_NEBULAE_SHAPE_HELP | Pour remplacer la forme rectangulaire par une meilleure approximation de la forme de la nébuleuse.<br>Cela aura un impact sur l’analyse de la trajectoire de vol. La modification de ce paramètre pendant une partie peut avoir un impact sur l’heure d’arrivée des flottes en déplacement.
-SETTINGS_MOD_REAL_NEBULAE_SHAPE_DESC | Pour remplacer la forme rectangulaire par une meilleure approximation de la forme de la nébuleuse.
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_HELP | Pour remplacer la forme rectangulaire par une meilleure approximation de la forme de la nébuleuse.<br>Cela aura un impact sur l’analyse de la trajectoire de vol. La modification de ce paramètre pendant une partie peut avoir un impact sur l’heure d’arrivée des flottes en déplacement.<br>Les options « Avec contour » affichent un contour autour de chaque nébuleuse pour voir quelles trajectoires sont affectées.
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_DESC | Forme utilisée pour les limites des nébuleuses, et si un contour visible doit être affiché.
 SETTINGS_MOD_REAL_NEBULAE_SHAPE      | Forme réelle des nébuleuses : %1
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_NO          | Non
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_NO_DESC     | Utiliser les limites rectangulaires des nébuleuses.
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_YES         | Oui
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_YES_DESC    | Utiliser une meilleure approximation de la forme des nébuleuses.
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_NO_BORDER   | Non avec contour
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_NO_BORDER_DESC | Utiliser les limites rectangulaires des nébuleuses, et les afficher sur la carte.
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_YES_BORDER  | Oui avec contour
+SETTINGS_MOD_REAL_NEBULAE_SHAPE_YES_BORDER_DESC | Utiliser une meilleure approximation de la forme des nébuleuses, et l’afficher sur la carte.
 SETTINGS_MOD_REAL_NEBULAE_OPACITY_DESC | Opacité des nouvelles nébuleuses basées sur l’image réelle. 100% = Aucune transparence.
 SETTINGS_MOD_REAL_NEBULAE_OPACITY      | Opacité des Nébuleuses : %1%
 
