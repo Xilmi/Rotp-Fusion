@@ -411,6 +411,11 @@ public class StarSystem implements Base, Sprite, IMappedObject, Serializable {
             colony().launchTransports();
         }
     }
+	void launchTransports(float launchTime)	{
+        if (planet().isColonized()) {
+            colony().launchTransports(launchTime);
+        }
+    }
     public boolean hasFleetForEmpire(Empire emp) {
         return galaxy().ships.anyFleetAtSystem(emp.id, id) != null;
     }

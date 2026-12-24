@@ -34,6 +34,16 @@ public interface IInGameOptions extends IRandomEvents, IConvenienceOptions, ICom
 			.put("Reduced",		MOD_UI + "POP_GROWTH_REDUCED");
 	default String selectedPopGrowthFactor()	{ return popGrowthFactor.get(); }
 
+	String TRANSPORT_TIMING_CLASSIC	= "CLASSIC";
+	String TRANSPORT_TIMING_WORK	= "WORK_THEN_TRAVEL";
+	ParamList transportTiming		= new ParamList(MOD_UI, "TRANSPORT_TIMING", TRANSPORT_TIMING_CLASSIC)
+			.showFullGuide(true)
+			.put(TRANSPORT_TIMING_CLASSIC,	MOD_UI + "TRANSPORT_TIMING_CLASSIC")
+			.put(TRANSPORT_TIMING_WORK,		MOD_UI + "TRANSPORT_TIMING_WORK");
+	/** Transports launch after production (the departing population works one last turn)
+	 *  and land after space combat. */
+	default boolean transportWorkThenTravel()	{ return transportTiming.get().equalsIgnoreCase(TRANSPORT_TIMING_WORK); }
+
 	ParamList targetBombard					= new ParamList(MOD_UI, "TARGET_BOMBARD", "None")
 			.showFullGuide(true)
 			.put("None",	MOD_UI + "TARGET_BOMBARD_NONE")

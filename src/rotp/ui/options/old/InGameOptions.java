@@ -55,7 +55,7 @@ public final class InGameOptions extends AbstractOptionsSubUI {
 				missileBaseModifier, missileShipModifier,
 				targetBombard, bombingTarget,
 				scrapRefundOption, scrapRefundFactor,
-				shipSpaceFactor
+				shipSpaceFactor, transportTiming
 				));
 		list.addAll(AllSubUI.getHandle(NEW_RULES_BETA_UI_KEY).getUiMinor(false));
 		map.add(list);

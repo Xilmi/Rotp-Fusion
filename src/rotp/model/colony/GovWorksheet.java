@@ -87,7 +87,9 @@ public final class GovWorksheet {
 		hasSubsidies	= maxReserveIncome > 0;
 		float net2Raw	= c.totalProductionIncome() / c.production();
 		totalIncome		= nextTurnProd*net2Raw + maxReserveIncome;
-		cleanupCost		= Math.min(c.wasteCleanupCost(workingPop), totalIncome);
+		// waste comes from the population producing next turn ("Work then travel": still the departing pop)
+		float producingPop	= c.options().transportWorkThenTravel() ? c.populationAfterNextTurnTransports() : workingPop;
+		cleanupCost		= Math.min(c.wasteCleanupCost(producingPop), totalIncome);
 		planetProdAdj	= p.productionAdj();
 		factoryNetYield	= c.factoryNetProductivity();
 		workerBaseROI	= e.workerProductivity() / tech.populationCost();

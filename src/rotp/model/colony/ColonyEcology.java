@@ -281,7 +281,8 @@ public final class ColonyEcology extends ColonySpendingCategory {
         newPurchasedPopulation = 0;
         if (newBC > 0) {
             newPurchasedPopulation = newBC / tr.populationCost();
-            newPurchasedPopulation = min(newPurchasedPopulation,(p.currentSize() - c.population() + c.inTransport() - newGrownPopulation));
+            newPurchasedPopulation = min(newPurchasedPopulation,(p.currentSize() - c.population() + c.inTransport() - newGrownPopulation
+                    - c.popLandingAfterProductionThisTurn())); // "Work then travel": keep room for landing transports
             newPurchasedPopulation = max(newPurchasedPopulation,0);
             newBC -= (newPurchasedPopulation* tr.populationCost());
         }

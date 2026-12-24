@@ -40,7 +40,11 @@ final class ShipCombatRules extends AbstractOptionsSubUI {
 				new ParamTitle("RETREAT_RULES"),
 				retreatDestination,
 				hyperComRetreatExtended,
-				noEnemyOnRetreatDestination
+				noEnemyOnRetreatDestination,
+
+				HEADER_SPACER_100,
+				new ParamTitle("TRANSPORT_RULES"),
+				transportTiming
 				));
 		map.add(list1);
 

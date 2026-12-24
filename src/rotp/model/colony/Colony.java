@@ -25,6 +25,7 @@ import java.awt.Image;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.EnumMap;
@@ -40,6 +41,7 @@ import rotp.model.events.SystemAbandonedEvent;
 import rotp.model.events.SystemCapturedEvent;
 import rotp.model.events.SystemDestroyedEvent;
 import rotp.model.events.SystemRandomEvent;
+import rotp.model.galaxy.Galaxy;
 import rotp.model.galaxy.IMappedObject;
 import rotp.model.galaxy.ShipFleet;
 import rotp.model.galaxy.StarSystem;
@@ -1167,7 +1169,10 @@ public final class Colony implements Base, IMappedObject, Serializable {
     public boolean isHomeworld()      { return ((empire != null) && (empire.homeSysId() == starSystem().id)); }
     public boolean isCapital()        { return ((empire != null) && (empire.capitalSysId() == starSystem().id)); }
     public float workingPopulation() { return population() - inTransport(); }
-	private float usedFactories()		{ return usedFactories(workingPopulation()); }
+    /** Population working in this turn's production. With the "Work then travel"
+     *  transport timing, population waiting to board still works this turn. */
+    public float producingPopulation() { return options().transportWorkThenTravel() ? population() : workingPopulation(); }
+	private float usedFactories()		{ return usedFactories(producingPopulation()); }
 	private float usedFactories(float pop)	{ return (int) min(industry().factories(), pop * industry().effectiveRobotControls()); }
 	public float nextTotalIncome()	{ // total Income After Next Turn Transports
 		final float nextTurnProd = productionAfterNextTurnTransports();
@@ -1192,6 +1197,9 @@ public final class Colony implements Base, IMappedObject, Serializable {
 		float workerProd = workingPop * empire.workerProductivity();
 		float usedFactories = (int) min(industry().factories(), workingPop * industry().effectiveRobotControls());
 		float factoryOutput = mod*(workerProd + usedFactories);
+		// "Work then travel": departing population still works, and its transport cost is paid
+		if (opts.transportWorkThenTravel())
+			factoryOutput -= transportCost();
 		return factoryOutput;
 	}
     public float production() {
@@ -1208,7 +1216,7 @@ public final class Colony implements Base, IMappedObject, Serializable {
 
 		float mod = isPlayer ? 1.0f : (opts.aiProductionModifier()*dynaMod);
 
-        float workerProd = workingPopulation() * empire.workerProductivity();
+        float workerProd = producingPopulation() * empire.workerProductivity();
         float factoryOutput = mod*(workerProd + usedFactories());
         return factoryOutput - transportCost();
     }
@@ -1218,7 +1226,7 @@ public final class Colony implements Base, IMappedObject, Serializable {
         if (inRebellion())
             return 0.0f;
         float mod = empire().isHumanEmpire() ? 1.0f : options().aiProductionModifier();
-        float workerProd = workingPopulation() * empire.workerProductivity();
+        float workerProd = producingPopulation() * empire.workerProductivity();
         float factoryOutput = mod*(workerProd + usedFactories());
         return factoryOutput - transportCost();
     }
@@ -1291,16 +1299,34 @@ public final class Colony implements Base, IMappedObject, Serializable {
         return workingPopulation() + normalPopGrowth() + incomingTransports();
     }
     // GameSession.nextTurnProcess() processes transports before normal population growth.
+    // With the "Work then travel" transport timing, transports launch and land after
+    // production: the departing population still works and incoming transports don't yet.
     /**
+     * Population working in next turn production.
      * Only incoming and outgoing transport
      * Local growth not included
      */
     float populationAfterNextTurnTransports() {
+    	if (options().transportWorkThenTravel())
+    		return min(population(), planet.currentSize());
     	float pop = population() - inTransport() + incomingTransportsNextTurn();
     	pop = min(pop, planet.currentSize());
         return pop;
     }
     private int incomingTransports()	{ return galaxy().friendlyPopApproachingSystem(starSystem()); }
+    /** "Work then travel" timing, during turn processing: own population that will
+     *  land here after production this turn (to reserve room for it). */
+    float popLandingAfterProductionThisTurn()	{
+        if (!options().transportWorkThenTravel())
+            return 0;
+        Galaxy gal = galaxy();
+        float pop = 0;
+        for (Transport tr: new ArrayList<>(gal.transports()))
+            if (tr != null && tr.empId() == empire.id && tr.destSysId() == starSystem().id
+                    && tr.arrivalTimeAdjusted() <= gal.currentTime())
+                pop += tr.size();
+        return pop;
+    }
     public float populationPct()	{ return (population() / planet.currentSize()); }
     private float expectedPopPct()	{ return (expectedPopulationLongTerm() / planet.currentSize()); }
 	public int calcPopNeeded(float desiredPct, boolean excludeUnderSiege)	{ // TODO BR: Add option for local exclusion
@@ -1312,7 +1338,7 @@ public final class Colony implements Base, IMappedObject, Serializable {
 		float mod = empire().isHumanEmpire() ? 1.0f : options().aiWasteModifier();
 		return max(0, usedFactories(workingPop) * tech().factoryWasteMod() * mod);
 	}
-	float newWaste()	{ return newWaste(workingPopulation()); }
+	float newWaste()	{ return newWaste(producingPopulation()); }
     private float wastePerFactory()	{
         float mod = empire().isHumanEmpire() ? 1.0f : options().aiWasteModifier();
         return max(0, tech().factoryWasteMod() * mod);
@@ -1402,9 +1428,10 @@ public final class Colony implements Base, IMappedObject, Serializable {
         else
             return (int) (population() / 2);
     }
-    public void launchTransports() {
+    public void launchTransports() { launchTransports(galaxy().currentTime()); }
+    public void launchTransports(float launchTime) {
         if (transport().isActive()) {
-            transport().launch();
+            transport().launch(launchTime);
             if (transport().size() >= (int)population()) {
                 abandon();
                 return;

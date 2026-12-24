@@ -355,9 +355,10 @@ public final class Galaxy implements Base, Serializable {
     }
     public void preNextTurn() {
         NoticeMessage.resetSubstatus(text("TURN_LAUNCHING_FLEETS"));
-        for (StarSystem sys: starSystems)
-        	if(sys != null)
-        		sys.launchTransports();
+        if (!options().transportWorkThenTravel()) // else launched after production
+            for (StarSystem sys: starSystems)
+                if(sys != null)
+                    sys.launchTransports();
         ships.launchFleets(); // Launch deployed fleets tagged to be launched. (But not the rallied ones)
         ships.reloadBombs();
         for (StarSystem sys: starSystems)
@@ -589,7 +590,7 @@ public final class Galaxy implements Base, Serializable {
         if (session().controllerRegistry() == null)
             session().processNotifications();
     }
-    public void moveShipsInTransit() {
+    private void moveTransportsInTransit() {
         // move transports
         List<Transport> arrivingTransports = new ArrayList<>();
         List<Transport> incoming = new ArrayList<>(transports);
@@ -603,6 +604,27 @@ public final class Galaxy implements Base, Serializable {
 	       	}
         }
         transports.removeAll(arrivingTransports);
+    }
+    /** "Work then travel" transport timing: launch transports after production,
+     *  as of the start of the turn so arrival dates are unchanged. */
+    public void launchTransportsAfterProduction() {
+        if (!options().transportWorkThenTravel())
+            return;
+        float launchTime = currentTime - TIME_PER_TURN;
+        for (StarSystem sys: starSystems)
+            if (sys != null)
+                sys.launchTransports(launchTime);
+    }
+    /** "Work then travel" transport timing: transports land after space combat. */
+    public void landTransportsAfterCombat() {
+        if (options().transportWorkThenTravel())
+            moveTransportsInTransit();
+    }
+    public void moveShipsInTransit() {
+        // Classic transport timing: transports arrive here, before fleets move.
+        // With "Work then travel", they arrive in landTransportsAfterCombat().
+        if (!options().transportWorkThenTravel())
+            moveTransportsInTransit();
         
         //move fleets
         List<ShipFleet> incomingFleets = ships.inTransitFleets();
