@@ -18,7 +18,8 @@ final class GovPopulationOptions extends AbstractOptionsSubUI {
 		map.add(new SafeListParam(Arrays.asList(
 				GOVERNOR_BASE_OPTIONS_TITLE,
 				maxGrowthMode,
-				terraformEarly
+				terraformEarly,
+				ecoSpendingOrder
 				)));
 		map.add(new SafeListParam(Arrays.asList(
 				GOVERNOR_ADVANCED_OPTIONS_TITLE,
@@ -64,6 +65,7 @@ final class GovPopulationOptions extends AbstractOptionsSubUI {
 				Arrays.asList(
 						maxGrowthMode,
 						terraformEarly,
+						ecoSpendingOrder,
 
 						HEADER_SPACER_50,
 						new ParamTitle("GOVERNOR_TERRAFORM"),

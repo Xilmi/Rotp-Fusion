@@ -247,6 +247,12 @@ public interface IGovOptions {
 			.setLimits(0, 400)
 			.setIncrements(1, 5, 20)
 			.pctValue(true);
+	ParamList ecoSpendingOrder		= new ParamList(GOV_UI, "ECO_SPENDING_ORDER", "Habitability")
+			.showFullGuide(true)
+			.put("Habitability",				GOV_UI + "ECO_SPENDING_ORDER_HABITABILITY")
+			.put("Terraform",					GOV_UI + "ECO_SPENDING_ORDER_TERRAFORM")
+			.put("PopulationThenTerraform",		GOV_UI + "ECO_SPENDING_ORDER_POP_TERRAFORM")
+			.put("PopulationThenHabitability",	GOV_UI + "ECO_SPENDING_ORDER_POP_HABITABILITY");
 
 	private static void tagManageableGovernor(String id)	{
 		terraformFactoryPct.updated(true);
