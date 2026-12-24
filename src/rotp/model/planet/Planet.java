@@ -38,6 +38,7 @@ import rotp.model.game.GameSession;
 import rotp.model.game.IInGameOptions;
 import rotp.model.game.ISystemsOptions;
 import rotp.model.tech.TechAtmosphereEnrichment;
+import rotp.model.tech.TechRoboticControls;
 import rotp.model.tech.TechSoilEnrichment;
 import rotp.model.tech.TechTree;
 import rotp.ui.util.ParamInteger;
@@ -130,6 +131,8 @@ public class Planet implements Base, IMappedObject, Serializable, ISystemsOption
     private float oceanPct = 0;
 	public int cloudThickness = 0;  //200 nothing, 550 all white, 400-450 terran
     private final int[] alienFactories;
+    // robotic controls level the alienFactories of each empire were refit to (null in older saves)
+    private int[] alienFactoryControls;
     // private Integer asteroidsMin, asteroidsMax;
     private Integer asteroidsDensity;
 
@@ -342,6 +345,32 @@ public class Planet implements Base, IMappedObject, Serializable, ISystemsOption
     public void addAlienFactories(int empId, int factories) {
         alienFactories[empId] += factories;
     }
+    /** Leave factories at a known robotic controls level. Mixed levels keep the lowest one. */
+    public void addAlienFactories(int empId, int factories, int controls) {
+        if (factories <= 0)
+            return;
+        if (alienFactoryControls == null)
+            alienFactoryControls = new int[alienFactories.length];
+        if (alienFactories[empId] > 0)
+            controls = Math.min(controls, alienFactoryControls(empId));
+        alienFactoryControls[empId] = controls;
+        addAlienFactories(empId, factories);
+    }
+    /** Robotic controls level already paid for on the factories left here by this empire. */
+    public int alienFactoryControls(int empId) {
+        if (alienFactoryControls == null)
+            return TechRoboticControls.BASE_ROBOT_CONTROLS;
+        return Math.max(TechRoboticControls.BASE_ROBOT_CONTROLS, alienFactoryControls[empId]);
+    }
+    /** Lowest robotic controls level among all factories left here, or BASE if none. */
+    public int lowestAlienFactoryControls() {
+        int lowest = Integer.MAX_VALUE;
+        for (int i=0;i<alienFactories.length;i++) {
+            if (alienFactories[i] > 0)
+                lowest = Math.min(lowest, alienFactoryControls(i));
+        }
+        return lowest == Integer.MAX_VALUE ? TechRoboticControls.BASE_ROBOT_CONTROLS : lowest;
+    }
     public void removeAlienFactories(int empId) { alienFactories[empId] = 0; }
     public int numAlienFactories() {
         int numFactories = 0;
@@ -538,7 +567,7 @@ public class Planet implements Base, IMappedObject, Serializable, ISystemsOption
         if (founderId == Empire.NULL_ID)
             founderId = c.id;
         colony = new Colony(c, this);
-        colony.industry().factories(alienFactories(c.id));
+        colony.industry().inheritFactories(c, TechRoboticControls.BASE_ROBOT_CONTROLS);
         removeAlienFactories(c.id);
         return colony;
     }

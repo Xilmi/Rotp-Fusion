@@ -86,14 +86,33 @@ public final class ColonyIndustry extends ColonySpendingCategory {
             return;
 
         Planet p = planet();
-        p.addAlienFactories(empire().id, (int) factories);
+        p.addAlienFactories(empire().id, (int) factories, robotControls);
         industryReserveBC = 0;
-        robotControls = newCiv.tech().topRobotControls();
-        factories = p.alienFactories(newCiv.id);
+        inheritFactories(newCiv, newCiv.tech().topRobotControls());
         p.removeAlienFactories(newCiv.id);
         unallocatedBC = 0;
         newFactories = 0;
         previousFactories = 0;
+    }
+    /**
+     * Take back the owner's own factories left on the planet, and start at the robotic controls
+     * level those factories were already refit to, so it is not paid twice. Without own factories,
+     * start at the lowest level among the other empires' factories still to be converted.
+     * With no factories at all, use defaultControls. Never above the owner's top level.
+     */
+    public void inheritFactories(Empire owner, int defaultControls) {
+        Planet p = planet();
+        int ownFactories = p.alienFactories(owner.id);
+        int controls;
+        if (ownFactories > 0)
+            controls = p.alienFactoryControls(owner.id);
+        else if (p.numAlienFactories() > 0)
+            controls = p.lowestAlienFactoryControls();
+        else
+            controls = defaultControls;
+        int topControls = owner.tech().topRobotControls();
+        robotControls = max(TechRoboticControls.BASE_ROBOT_CONTROLS, min(controls, topControls));
+        factories(ownFactories);
     }
     /* public float upgradeCost() {
         float upgradeCost = 0;

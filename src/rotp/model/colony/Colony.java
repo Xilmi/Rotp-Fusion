@@ -1889,7 +1889,7 @@ public final class Colony implements Base, IMappedObject, Serializable {
         rebels = 0;
         captives = 0;
         rebellion = false;
-        planet.addAlienFactories(empire.id, (int) industry().factories());
+        planet.addAlienFactories(empire.id, (int) industry().factories(), industry().robotControls());
 
         transport = null;
         clearReserveIncome();
@@ -1918,7 +1918,7 @@ public final class Colony implements Base, IMappedObject, Serializable {
         rebels = 0;
         captives = 0;
         rebellion = false;
-        planet.addAlienFactories(empire.id, (int) industry().factories());
+        planet.addAlienFactories(empire.id, (int) industry().factories(), industry().robotControls());
 
         transport = null;
         clearReserveIncome();
