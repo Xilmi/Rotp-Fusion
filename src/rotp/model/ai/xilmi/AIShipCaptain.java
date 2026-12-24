@@ -546,7 +546,7 @@ public class AIShipCaptain implements Base, ShipCaptain {
                 {
                     CombatStackColony csCol = (CombatStackColony) target;
                     valueMod = csCol.colony.population() * csCol.colony.empire().tech().populationCost() + csCol.colony.industry().factories() * csCol.colony.empire().tech().bestFactoryCost();
-                    if(killPct > 0.9f && !empire.generalAI().allowedToBomb(mgr.system()) && !facingOverwhelmingForce(stack, true))
+                    if(killPct > 0.9f && !empire.generalAI().allowedToBomb(mgr.system()) && !facingOverwhelmingForceOmnicent(stack, true))
                         valueMod = 0;
                 }
                 if(adjustedKillPct > 0)
@@ -999,7 +999,31 @@ public class AIShipCaptain implements Base, ShipCaptain {
 
         return false;
     }
+    /**
+     * Retreat check based only on what is visible on the battlefield: the total hit points
+     * of allied stacks (scaled by the applicable confidence) versus those of aggressive stacks.
+     */
     public boolean facingOverwhelmingForce(CombatStack stack, boolean skipColonyBombCheck) {
+        float friendHits = 0;
+        float foeHits = 0;
+        for (CombatStack st : mgr.activeStacks()) {
+            if (st.isMonster()) {
+                foeHits += st.totalHits();
+            }
+            else if (stack.empire().alliedWith(id(st.empire()))) {
+                friendHits += st.totalHits();
+            }
+            else if (stack.empire().aggressiveWith(st.empire(), mgr.system())) {
+                foeHits += st.totalHits();
+            }
+        }
+        // the AI may over- or under-estimate its strength depending on the confidence options
+        friendHits *= getApplicableConfidence(stack);
+        float overwhelmFactor = 3.0f;
+        return foeHits > friendHits * overwhelmFactor;
+    }
+    /** Detailed kill-time based estimate, using full knowledge of all stacks. */
+    public boolean facingOverwhelmingForceOmnicent(CombatStack stack, boolean skipColonyBombCheck) {
         // build list of allies & enemies
         allies().clear(); enemies().clear();
         for (CombatStack st : mgr.activeStacks()) {
