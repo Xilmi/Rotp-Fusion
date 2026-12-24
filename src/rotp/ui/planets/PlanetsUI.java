@@ -2845,7 +2845,11 @@ public class PlanetsUI extends BasePanel implements SystemViewer {
 			drawShadowedString(g, label, 2, midP-sw, y1, SystemPanel.textShadowC, SystemPanel.whiteText);
 
 			g.setColor(palette.black);
-			String text = compactFmt(player().totalReserve(), bcSize, BC_LABEL);
+			// Show whole BC only: fractions of a BC in the treasury can't be spent
+			float treasury = (float) Math.floor(player().totalReserve());
+			String text = treasury < 10000
+					? text(BC_LABEL, str((int) treasury), "")
+					: compactFmt(treasury, 0, BC_LABEL);
 			drawString(g,text, midP+s10, y1);
 
 			// Description line
