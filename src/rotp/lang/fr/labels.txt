@@ -5661,6 +5661,8 @@ RACES_INTEL_KNOWN_TECHNOLOGY      | Technologie [alien_raceadjecF] connue.
 RACES_INTEL_KNOWN_TECH_DESC       | Nos espions rapportent que [alien_race_pluraladjec] maîtrisent les technologies suivantes. Toute technologie qui nous est inconnue est mise en avant.
 RACES_INTEL_UNKNOWN_TECHNOLOGY    | Rapport de technologie inconnue
 RACES_INTEL_UNKNOWN_TECH_DESC     | Nos espions rapportent que les races étrangères ont maîtrisé les technologies suivantes qui nous sont inconnues.
+RACES_INTEL_TECH_LEVEL            | Niv %1
+RACES_INTEL_AVG_TECH_LEVEL        | (Niveau %1)
 
 RACES_MILITARY_TITLE              | Flotte de vaisseaux [alien_raceadjecF]
 RACES_MILITARY_SUBTITLE           | Vaisseaux par taille de coque

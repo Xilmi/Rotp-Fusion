@@ -16,6 +16,7 @@
 package rotp.ui.races;
 
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
@@ -557,6 +558,20 @@ public final class RacesIntelligenceUI extends BasePanel implements MouseListene
         int x1 = x+s20;
         drawString(g,title, x1, y1);
 
+        // average tech level across all 6 categories, appended right after the title;
+        // uses the same spy-limited tree as the category grid below, so it never
+        // reveals more than that grid already shows for an AI empire
+        Empire pl = player();
+        TechTree avgTree = emp == pl ? pl.tech() : pl.viewForEmpire(emp).spies().tech();
+        String avgLvl = text("RACES_INTEL_AVG_TECH_LEVEL", df1.format(avgTree.avgTechLevel()));
+        Font prevFont = g.getFont();
+        g.setFont(narrowFont(18));
+        int swAvg = g.getFontMetrics().stringWidth(avgLvl);
+        int xAvg = x1+sw+s10;
+        g.setColor(SystemPanel.whiteText);
+        drawShadowedString(g, avgLvl, 1, xAvg, y1, SystemPanel.blackText, SystemPanel.whiteText);
+        g.setFont(prevFont);
+
         // don't draw the spy informational message for your New Republic allies
         if (emp.isAI()) {
             EmpireView v = player().viewForEmpire(emp);
@@ -564,7 +579,7 @@ public final class RacesIntelligenceUI extends BasePanel implements MouseListene
                 return;
         }
 
-        int x2 = x1+sw+s40;
+        int x2 = xAvg+swAvg+s30;
         int w2 = x+w-x2-s40;
         int y2 = y1 - s10;
         String desc = emp.isPlayer() ? text("RACES_INTEL_UNKNOWN_TECH_DESC") : text("RACES_INTEL_KNOWN_TECH_DESC");
@@ -628,6 +643,16 @@ public final class RacesIntelligenceUI extends BasePanel implements MouseListene
         drawTechCategory(g, emp, tree.propulsion(),  4, x2, y2, w1, h1);
         drawTechCategory(g, emp, tree.weapon(),      5, x3, y2, w1, h1);   
     }
+    // right-aligned "Lvl N" label drawn on the same bar/baseline as a category's centered title
+    private void drawCategoryLevel(Graphics2D g, TechCategory cat, int x, int w, int y0) {
+        String lvl = text("RACES_INTEL_TECH_LEVEL", df1.format(cat.techLevel()));
+        Font prevFont = g.getFont();
+        g.setFont(narrowFont(18));
+        int sw2 = g.getFontMetrics().stringWidth(lvl);
+        int x2 = x+w-s10-sw2;
+        drawShadowedString(g, lvl, 1, x2, y0, SystemPanel.blackText, SystemPanel.whiteText);
+        g.setFont(prevFont);
+    }
     private void drawTechCategory(Graphics2D g, Empire emp, TechCategory cat, int num, int x, int y, int w, int h) {
         g.setColor(SystemPanel.whiteText);
         g.setFont(narrowFont(24));
@@ -636,6 +661,7 @@ public final class RacesIntelligenceUI extends BasePanel implements MouseListene
         int x0 = x+((w-sw)/2);
         int y0 = y+s25;
         drawShadowedString(g, title, 1, x0, y0, SystemPanel.blackText, SystemPanel.whiteText);
+        drawCategoryLevel(g, cat, x, w, y0);
 
         int y1 = y0+s10;
         int x1 = x+s10;
@@ -715,6 +741,7 @@ public final class RacesIntelligenceUI extends BasePanel implements MouseListene
         int x0 = x+((w-sw)/2);
         int y0 = y+s25;
         drawShadowedString(g, title, 1, x0, y0, SystemPanel.blackText, SystemPanel.whiteText);
+        drawCategoryLevel(g, cat, x, w, y0);
 
         int y1 = y0+s10;
         int x1 = x+s10;
